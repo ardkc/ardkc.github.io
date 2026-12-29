@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arda Kerem Çelik — AppSec & Backend</title>
+  <meta name="description" content="Arda Kerem Çelik — Bilgisayar Programcılığı öğrencisi, AppSec & Backend geliştirici. Projeler, güvenlik araçları ve teknik notlar." />
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --bg-elevated: #111820;
+      --bg-card: #131b24;
+      --border: #202c3a;
+      --border-hover: #2f4257;
+      --text: #e6edf3;
+      --muted: #8b9bb0;
+      --accent: #38e59a;
+      --accent-dim: rgba(56, 229, 154, 0.12);
+      --accent-2: #58a6ff;
+      --warn: #f0b429;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(56, 229, 154, 0.06), transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(88, 166, 255, 0.06), transparent 38%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* NAV */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 15, 20, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+    }
+
+    .brand {
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 78px 0 56px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(56, 229, 154, 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      font-family: var(--mono);
+      font-size: clamp(0.95rem, 2.2vw, 1.12rem);
+      color: var(--accent-2);
+      margin-bottom: 22px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 9px;
+      height: 1.1em;
+      vertical-align: -0.15em;
+      background: var(--accent);
+      margin-left: 4px;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .hero-desc {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 30px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06130d;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      border-color: var(--accent);
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 44px 0;
+      border-top: 1px solid rgba(32, 44, 58, 0.7);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      gap: 12px;
+    }
+
+    .section-head h2 {
+      font-size: 1.35rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-head span {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* TERMINAL DEMO */
+    .terminal {
+      background: #080c11;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #10161e;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .window-dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .d-red { background: #ff5f56; }
+    .d-yellow { background: #ffbd2e; }
+    .d-green { background: #27c93f; }
+
+    .demo-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-dim);
+      border-color: rgba(56, 229, 154, 0.4);
+      color: var(--accent);
+    }
+
+    .terminal-body {
+      padding: 18px;
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      line-height: 1.7;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      color: #c9d6e3;
+    }
+
+    .hl-secret {
+      color: #ff8b82;
+      background: rgba(255, 95, 86, 0.12);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .hl-mask {
+      color: var(--accent);
+      background: var(--accent-dim);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .hl-note {
+      color: var(--muted);
+      font-size: 0.8rem;
+      display: block;
+      margin-top: 10px;
+    }
+
+    /* CARDS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(56, 229, 154, 0.3);
+      background: var(--accent-dim);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      color: #c4d0dc;
+      font-size: 0.89rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--muted);
+      background: #0d131a;
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .skill-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .skill-box h3 {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .skill-box p {
+      font-size: 0.88rem;
+      color: #c9d6e3;
+      line-height: 1.7;
+    }
+
+    /* BLOG LIST */
+    .post-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .post-card:hover {
+      border-color: var(--accent);
+    }
+
+    .post-meta {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .post-title {
+      font-size: 1.04rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .post-excerpt {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .post-arrow {
+      font-family: var(--mono);
+      color: var(--accent);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 12, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 720px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: var(--mono);
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
+
+    .modal-content h3 {
+      margin: 20px 0 8px;
+      font-size: 1.08rem;
+      color: var(--accent);
+    }
+
+    .modal-content p, .modal-content li {
+      color: #c9d6e3;
+      font-size: 0.94rem;
+      margin-bottom: 10px;
+    }
+
+    .modal-content ul {
+      padding-left: 20px;
+    }
+
+    .modal-content pre {
+      background: #080c11;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.83rem;
+      margin: 12px 0;
+      color: var(--accent);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 780px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links { display: none; }
+      .hero { padding: 54px 0 40px; }
+    }
+
+    @media (max-width: 480px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .post-card { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">ardkc<span>@github.io</span>:~$</a>
+      <nav class="nav-links">
+        <a href="#demo">Demo</a>
+        <a href="#projeler">Projeler</a>
+        <a href="#yetenekler">Yetenekler</a>
+        <a href="#yazilar">Yazılar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- HERO -->
+    <section class="hero" style="border-top: none;">
+      <div class="status-pill"><span class="dot"></span> Ankara, TR · AppSec &amp; Backend</div>
+      <h1>Arda Kerem Çelik</h1>
+      <div class="subtitle">Bilgisayar Programcılığı Öğrencisi · Güvenlik Araçları Geliştiriyorum<span class="cursor"></span></div>
+      <p class="hero-desc">
+        Ondokuz Mayıs Üniversitesi Bilgisayar Programcılığı öğrencisiyim. OWASP Top 10 zafiyetlerini PortSwigger
+        laboratuvarlarında pratik ederken; Python, Flask ve Go ile gerçek güvenlik problemlerini çözen yerel,
+        sade ve test edilebilir araçlar geliştiriyorum.
+      </p>
+      <div class="cta-row">
+        <a href="#projeler" class="btn btn-primary">Projeleri İncele</a>
+        <a href="https://github.com/ardkc" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
+        <a href="https://www.linkedin.com/in/arda-kerem-%C3%A7elik-0a5266378/" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
+        <button id="copyEmailBtn" class="btn" type="button">E-postayı Kopyala</button>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE DEMO -->
+    <section id="demo">
+      <div class="section-head">
+        <h2>Canlı Mantık: <code>shield</code> Nasıl Çalışır?</h2>
+        <span>sıfır bağımlılık · yerel maskeleme</span>
+      </div>
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="window-dots">
+            <i class="d-red"></i><i class="d-yellow"></i><i class="d-green"></i>
+            <span style="margin-left: 6px;">shield-demo.sh</span>
+          </div>
+          <div class="demo-tabs">
+            <button class="tab-btn active" data-tab="before" type="button">1. Önce (Ham Log)</button>
+            <button class="tab-btn" data-tab="masked" type="button">2. Maskelenmiş (AI'a Giden)</button>
+            <button class="tab-btn" data-tab="unmasked" type="button">3. Geri Çözülmüş</button>
+          </div>
+        </div>
+        <div class="terminal-body" id="demoOutput"></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projeler">
+      <div class="section-head">
+        <h2>Projeler</h2>
+        <span>seçilmiş çalışmalar</span>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-top">
+            <div class="card-title">shield</div>
+            <span class="badge">v0.2.0 · 14/14 Test</span>
+          </div>
+          <p>
+            AI araçlarına log, config veya hata çıktısı gönderirken IP, API key, JWT ve Authorization/Cookie
+            değerlerini yerel ve geri çevrilebilir şekilde maskeleyen CLI aracı.
+          </p>
+          <ul>
+            <li>Tamamen Python standart kütüphanesi (sıfır dış bağımlılık).</li>
+            <li>Atomik dosya yazma (<code>os.replace</code>, <code>0o600</code>) ve <code>ipaddress</code> doğrulaması.</li>
+            <li><code>&lt;IP_1&gt;</code> / <code>&lt;IP_10&gt;</code> çakışmasını önleyen tek geçişli <code>unmask</code> motoru.</li>
+            <li>Çapraz platform pano desteği (<code>--clip</code>) ve <code>pyproject.toml</code> kurulumu.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">CLI</span>
+            <span class="tag">Regex</span>
+            <span class="tag">unittest</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="card-title">Recon-Dash v2.0</div>
+            <span class="badge">AppSec · Web</span>
+          </div>
+          <p>
+            Belirlenen hedefler üzerinde çok iş parçacıklı (multi-threaded) çalışan, zafiyet keşfi ve bilgi
+            ifşası (Information Disclosure) analizi yapan tarama motoru ve canlı izleme paneli.
+          </p>
+          <ul>
+            <li>Asenkron/multi-threaded yapı ile hızlı hedef tarama.</li>
+            <li>Tarama sonuçlarını anlık takip etmek için Flask tabanlı web dashboard.</li>
+            <li>HTTP durum kodu ve içerik boyutu karşılaştırmasıyla sahte pozitif (false-positive) azaltma.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Flask</span>
+            <span class="tag">Multi-threading</span>
+            <span class="tag">HTTP</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="yetenekler">
+      <div class="section-head">
+        <h2>Teknik Yetenekler</h2>
+        <span>aktif kullandığım yığın</span>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Diller</h3>
+          <p>Python<br />Go (Temel)<br />SQL<br />HTML / CSS / JS</p>
+        </div>
+        <div class="skill-box">
+          <h3>Web &amp; Veri</h3>
+          <p>Flask<br />PostgreSQL<br />HTTP / REST<br />Docker</p>
+        </div>
+        <div class="skill-box">
+          <h3>Güvenlik</h3>
+          <p>OWASP Top 10<br />Burp Suite<br />Nmap<br />PortSwigger Labs</p>
+        </div>
+        <div class="skill-box">
+          <h3>Sistem</h3>
+          <p>Linux (Ubuntu)<br />Git / GitHub<br />Windows CLI<br />İngilizce (B2)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG / NOTES -->
+    <section id="yazilar">
+      <div class="section-head">
+        <h2>Notlar &amp; Yazılar</h2>
+        <span>öğrendiklerimi yazıya döküyorum</span>
+      </div>
+      <div class="post-card" id="openPostBtn" role="button" tabindex="0">
+        <div>
+          <div class="post-meta">29 Aralık 2026 · 3 dk okuma · Python / AppSec</div>
+          <div class="post-title">AI'a Log Atarken Veri Sızdırmamak: Sıfır Bağımlılıklı <code>shield</code> CLI Aracını Nasıl Yazdım?</div>
+          <div class="post-excerpt">
+            Hash yerine geri çevrilebilir maskeleme, &lt;IP_1&gt; vs &lt;IP_10&gt; çakışması, atomik dosya yazma ve --clip pano modu üzerine kısa teknik notlar.
+          </div>
+        </div>
+        <div class="post-arrow">→</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Arda Kerem Çelik · Ondokuz Mayıs Üniversitesi (2025–2027)</div>
+      <div class="footer-links">
+        <a href="mailto:ardakeremcelik@gmail.com">E-posta</a>
+        <a href="https://github.com/ardkc" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/arda-kerem-%C3%A7elik-0a5266378/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ARTICLE MODAL -->
+  <div class="modal-backdrop" id="postModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <div class="post-meta">29 Aralık 2026 · Python / AppSec</div>
+          <h2 id="modalTitle" style="font-size: 1.25rem; margin-top: 4px;">
+            AI'a Log Atarken Veri Sızdırmamak: <code>shield</code> CLI Aracını Nasıl Yazdım?
+          </h2>
+        </div>
+        <button class="modal-close" id="closeModalBtn" type="button">ESC / Kapat</button>
+      </div>
+      <div class="modal-content">
+        <p>
+          Hata ayıklarken veya bir sunucu logunu incelerken hepimizin refleksi belli: metni kopyala, AI aracına
+          yapıştır, çözümü al. Ancak bu logların içinde çoğu zaman gerçek IP adresleri, <code>Authorization</code>
+          header değerleri, API anahtarları veya e-postalar da dışarı gidiyor.
+        </p>
+        <p>
+          Bunu elle sansürlemek yerine yerel çalışan ve <strong>hiçbir harici kütüphane gerektirmeyen</strong>
+          küçük bir Python CLI aracı geliştirdim: <strong>shield</strong>.
+        </p>
+        <h3>Neden Hash Değil de Geri Çevrilebilir Maskeleme?</h3>
+        <p>
+          Hash tek yönlüdür; AI size etiketli bir çözüm döndüğünde gerçek IP'yi tekrar yerine koyamazsınız.
+          Bu yüzden <code>shield</code> yer tutucu eşleştirme (<code>&lt;IP_1&gt;</code>, <code>&lt;TOKEN_1&gt;</code>,
+          <code>&lt;EMAIL_1&gt;</code>) kullanır ve eşleşmeyi yalnızca yerelde kalan <code>.shield_map.json</code>
+          dosyasında tutar.
+        </p>
+        <h3>Öne Çıkan 3 Teknik Detay</h3>
+        <ul>
+          <li><strong>&lt;IP_1&gt; vs &lt;IP_10&gt; çakışması:</strong> Basit <code>replace()</code> yerine tüm yer tutucuları uzundan kısaya sıralayıp <code>re.escape</code> ile tek geçişli regex kullanarak bozulmayı ve çift dönüşümü önledim.</li>
+          <li><strong>Öncelik sırası ve güvenli kayıt:</strong> Header/JWT/Token kuralları IP ve e-postadan önce çalışır; <code>ipaddress</code> doğrulaması sahte IP'leri ve <code>127.0.0.1</code>'i atlar. Eşleşme dosyası <code>os.replace</code> ve <code>0o600</code> izinleriyle atomik yazılır.</li>
+          <li><strong>Sürtünmeyi azaltan <code>--clip</code> modu:</strong> Dosya oluşturmadan doğrudan panoyu maskeleyip geri çözmek için Windows, macOS ve Linux uyumlu sıfır bağımlılıklı pano desteği ekledim.</li>
+        </ul>
+        <pre>shield mask --clip    # Panoyu maskeleyip tekrar panoya yazar
+shield unmask --clip  # AI cevabını panodan okuyup geri çözer
+shield clear          # Eşleşme dosyasını temizler</pre>
+        <p>
+          Proje 14 birim testi (<code>unittest</code>) ve <code>pyproject.toml</code> kurulumuyla GitHub'da
+          geliştirilmeye hazır durumda.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const demoStates = {
+      before: `[ERROR] <span class="hl-secret">185.42.19.88</span> sunucusuna bağlanılamadı (local debug: 127.0.0.1)
+Authorization: Bearer <span class="hl-secret">sk-proj-98a7sd98f7asd98f7asd98f7</span>
+Kullanıcı: <span class="hl-secret">admin@sirket.com</span>
+Tekrar denendi: <span class="hl-secret">185.42.19.88</span><span class="hl-note"># Dikkat: Bu hali direkt yapıştırıldığında gerçek IP, token ve e-posta dışarı çıkar.</span>`,
+      masked: `[ERROR] <span class="hl-mask">&lt;IP_1&gt;</span> sunucusuna bağlanılamadı (local debug: 127.0.0.1)
+Authorization: <span class="hl-mask">&lt;TOKEN_1&gt;</span>
+Kullanıcı: <span class="hl-mask">&lt;EMAIL_1&gt;</span>
+Tekrar denendi: <span class="hl-mask">&lt;IP_1&gt;</span><span class="hl-note"># AI'a giden sürüm: 127.0.0.1 korundu, aynı IP her yerde &lt;IP_1&gt; oldu, Authorization başlığı kaldı.</span>`,
+      unmasked: `[AI ÇÖZÜM] 185.42.19.88 adresindeki port kapalı olabilir.
+admin@sirket.com kullanıcısının yetkisini ve Authorization header değerini kontrol et.
+Test komutu: curl -I http://185.42.19.88:8080<span class="hl-note"># shield unmask --clip sonrası yerelde otomatik geri çevrilen cevap.</span>`
+    };
+
+    const demoOutput = document.getElementById("demoOutput");
+    const tabButtons = document.querySelectorAll(".tab-btn");
+
+    function setTab(key) {
+      demoOutput.innerHTML = demoStates[key];
+      tabButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === key);
+      });
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => setTab(btn.dataset.tab));
+    });
+    setTab("before");
+
+    // Copy email
+    const copyBtn = document.getElementById("copyEmailBtn");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("ardakeremcelik@gmail.com");
+        const old = copyBtn.textContent;
+        copyBtn.textContent = "Kopyalandı ✓";
+        setTimeout(() => (copyBtn.textContent = old), 1600);
+      } catch {
+        copyBtn.textContent = "ardakeremcelik@gmail.com";
+      }
+    });
+
+    // Modal
+    const openPostBtn = document.getElementById("openPostBtn");
+    const postModal = document.getElementById("postModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    function openModal() {
+      postModal.classList.add("open");
+      postModal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal() {
+      postModal.classList.remove("open");
+      postModal.setAttribute("aria-hidden", "true");
+    }
+
+    openPostBtn.addEventListener("click", openModal);
+    openPostBtn.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") openModal();
+    });
+    closeModalBtn.addEventListener("click", closeModal);
+    postModal.addEventListener("click", (e) => {
+      if (e.target === postModal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && postModal.classList.contains("open")) closeModal();
+    });
+  </script>
+</body>
+</html>
