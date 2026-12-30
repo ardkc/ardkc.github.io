@@ -17,7 +17,6 @@
       --accent: #38e59a;
       --accent-dim: rgba(56, 229, 154, 0.12);
       --accent-2: #58a6ff;
-      --warn: #f0b429;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
     }
@@ -70,6 +69,7 @@
       align-items: center;
       justify-content: space-between;
       height: 62px;
+      gap: 12px;
     }
 
     .brand {
@@ -78,10 +78,17 @@
       font-weight: 700;
       letter-spacing: 0.02em;
       color: var(--text);
+      white-space: nowrap;
     }
 
     .brand span {
       color: var(--accent);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
     }
 
     .nav-links {
@@ -93,6 +100,36 @@
 
     .nav-links a:hover {
       color: var(--accent);
+    }
+
+    .lang-toggle {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .lang-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .lang-toggle .active-lang {
+      color: var(--accent);
+    }
+
+    .lang-toggle .sep {
+      color: var(--muted);
     }
 
     /* HERO */
@@ -268,6 +305,7 @@
     .demo-tabs {
       display: flex;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .tab-btn {
@@ -594,37 +632,44 @@
   <header>
     <div class="container nav">
       <a href="#top" class="brand">ardkc<span>@github.io</span>:~$</a>
-      <nav class="nav-links">
-        <a href="#demo">Demo</a>
-        <a href="#projeler">Projeler</a>
-        <a href="#yetenekler">Yetenekler</a>
-        <a href="#yazilar">Yazılar</a>
-      </nav>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#demo" data-i18n="nav_demo">Demo</a>
+          <a href="#projeler" data-i18n="nav_projects">Projeler</a>
+          <a href="#yetenekler" data-i18n="nav_skills">Yetenekler</a>
+          <a href="#yazilar" data-i18n="nav_posts">Yazılar</a>
+        </nav>
+        <button id="langToggle" class="lang-toggle" type="button" aria-label="Change language">
+          <span class="active-lang" id="langTr">TR</span>
+          <span class="sep">|</span>
+          <span id="langEn">EN</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="top" class="container">
     <!-- HERO -->
     <section class="hero" style="border-top: none;">
-      <div class="status-pill"><span class="dot"></span> Ankara, TR · AppSec &amp; Backend</div>
+      <div class="status-pill"><span class="dot"></span> <span data-i18n="hero_pill">Ankara, TR · AppSec &amp; Backend</span></div>
       <h1>Arda Kerem Çelik</h1>
-      <div class="subtitle">Bilgisayar Programcılığı Öğrencisi · Güvenlik Araçları Geliştiriyorum<span class="cursor"></span></div>
-      <p class="hero-desc">
-        "OMÜ'de Bilgisayar Programcılığı okuyorum. Web güvenliği ve backend tarafıyla uğraşıyorum; genelde Python ve biraz Go ile kendi işime yarayan küçük araçlar yazıyorum."
+      <div class="subtitle"><span data-i18n="hero_subtitle">Bilgisayar Programcılığı Öğrencisi · Güvenlik Araçları Geliştiriyorum</span><span class="cursor"></span></div>
+      <p class="hero-desc" data-i18n="hero_desc">
+        OMÜ'de Bilgisayar Programcılığı okuyorum. Web güvenliği ve backend tarafıyla uğraşıyorum; genelde Python ve biraz Go ile kendi işime yarayan küçük araçlar yazıyorum.
       </p>
       <div class="cta-row">
-        <a href="#projeler" class="btn btn-primary">Projeleri İncele</a>
+        <a href="#projeler" class="btn btn-primary" data-i18n="btn_projects">Projeleri İncele</a>
         <a href="https://github.com/ardkc" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
         <a href="https://www.linkedin.com/in/arda-kerem-%C3%A7elik-0a5266378/" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
-        <button id="copyEmailBtn" class="btn" type="button">E-postayı Kopyala</button>
+        <button id="copyEmailBtn" class="btn" type="button" data-i18n="btn_email">E-postayı Kopyala</button>
       </div>
     </section>
 
     <!-- INTERACTIVE DEMO -->
     <section id="demo">
       <div class="section-head">
-        <h2>Canlı Mantık: <code>shield</code> Nasıl Çalışır?</h2>
-        <span>sıfır bağımlılık · yerel maskeleme</span>
+        <h2 data-i18n-html="demo_title">Canlı Mantık: <code>shield</code> Nasıl Çalışır?</h2>
+        <span data-i18n="demo_sub">sıfır bağımlılık · yerel maskeleme</span>
       </div>
       <div class="terminal">
         <div class="terminal-bar">
@@ -633,9 +678,9 @@
             <span style="margin-left: 6px;">shield-demo.sh</span>
           </div>
           <div class="demo-tabs">
-            <button class="tab-btn active" data-tab="before" type="button">1. Önce (Ham Log)</button>
-            <button class="tab-btn" data-tab="masked" type="button">2. Maskelenmiş (AI'a Giden)</button>
-            <button class="tab-btn" data-tab="unmasked" type="button">3. Geri Çözülmüş</button>
+            <button class="tab-btn active" data-tab="before" type="button" data-i18n="tab_before">1. Önce (Ham Log)</button>
+            <button class="tab-btn" data-tab="masked" type="button" data-i18n="tab_masked">2. Maskelenmiş (AI'a Giden)</button>
+            <button class="tab-btn" data-tab="unmasked" type="button" data-i18n="tab_unmasked">3. Geri Çözülmüş</button>
           </div>
         </div>
         <div class="terminal-body" id="demoOutput"></div>
@@ -645,24 +690,23 @@
     <!-- PROJECTS -->
     <section id="projeler">
       <div class="section-head">
-        <h2>Projeler</h2>
-        <span>seçilmiş çalışmalar</span>
+        <h2 data-i18n="proj_title">Projeler</h2>
+        <span data-i18n="proj_sub">seçilmiş çalışmalar</span>
       </div>
       <div class="grid-2">
         <article class="card">
           <div class="card-top">
             <div class="card-title">shield</div>
-            <span class="badge">v0.2.0 · 14/14 Test</span>
+            <span class="badge" data-i18n="shield_badge">v0.2.0 · 14/14 Test</span>
           </div>
-          <p>
-            AI araçlarına log, config veya hata çıktısı gönderirken IP, API key, JWT ve Authorization/Cookie
-            değerlerini yerel ve geri çevrilebilir şekilde maskeleyen CLI aracı.
+          <p data-i18n="shield_desc">
+            AI araçlarına log, config veya hata çıktısı gönderirken IP, API key, JWT ve Authorization/Cookie değerlerini yerel ve geri çevrilebilir şekilde maskeleyen CLI aracı.
           </p>
           <ul>
-            <li>Tamamen Python standart kütüphanesi (sıfır dış bağımlılık).</li>
-            <li>Atomik dosya yazma (<code>os.replace</code>, <code>0o600</code>) ve <code>ipaddress</code> doğrulaması.</li>
-            <li><code>&lt;IP_1&gt;</code> / <code>&lt;IP_10&gt;</code> çakışmasını önleyen tek geçişli <code>unmask</code> motoru.</li>
-            <li>Çapraz platform pano desteği (<code>--clip</code>) ve <code>pyproject.toml</code> kurulumu.</li>
+            <li data-i18n="shield_li1">Tamamen Python standart kütüphanesi (sıfır dış bağımlılık).</li>
+            <li data-i18n-html="shield_li2">Atomik dosya yazma (<code>os.replace</code>, <code>0o600</code>) ve <code>ipaddress</code> doğrulaması.</li>
+            <li data-i18n-html="shield_li3"><code>&lt;IP_1&gt;</code> / <code>&lt;IP_10&gt;</code> çakışmasını önleyen tek geçişli <code>unmask</code> motoru.</li>
+            <li data-i18n-html="shield_li4">Çapraz platform pano desteği (<code>--clip</code>) ve <code>pyproject.toml</code> kurulumu.</li>
           </ul>
           <div class="tags">
             <span class="tag">Python</span>
@@ -677,14 +721,13 @@
             <div class="card-title">Recon-Dash v2.0</div>
             <span class="badge">AppSec · Web</span>
           </div>
-          <p>
-            Belirlenen hedefler üzerinde çok iş parçacıklı (multi-threaded) çalışan, zafiyet keşfi ve bilgi
-            ifşası (Information Disclosure) analizi yapan tarama motoru ve canlı izleme paneli.
+          <p data-i18n="recon_desc">
+            Belirlenen hedefler üzerinde çok iş parçacıklı (multi-threaded) çalışan, zafiyet keşfi ve bilgi ifşası (Information Disclosure) analizi yapan tarama motoru ve canlı izleme paneli.
           </p>
           <ul>
-            <li>Asenkron/multi-threaded yapı ile hızlı hedef tarama.</li>
-            <li>Tarama sonuçlarını anlık takip etmek için Flask tabanlı web dashboard.</li>
-            <li>HTTP durum kodu ve içerik boyutu karşılaştırmasıyla sahte pozitif (false-positive) azaltma.</li>
+            <li data-i18n="recon_li1">Çok iş parçacıklı yapı ile hızlı hedef tarama.</li>
+            <li data-i18n="recon_li2">Tarama sonuçlarını anlık takip etmek için Flask tabanlı web dashboard.</li>
+            <li data-i18n="recon_li3">HTTP durum kodu ve içerik boyutu karşılaştırmasıyla sahte pozitif (false-positive) azaltma.</li>
           </ul>
           <div class="tags">
             <span class="tag">Python</span>
@@ -699,25 +742,25 @@
     <!-- SKILLS -->
     <section id="yetenekler">
       <div class="section-head">
-        <h2>Teknik Yetenekler</h2>
-        <span>aktif kullandığım yığın</span>
+        <h2 data-i18n="skills_title">Teknik Yetenekler</h2>
+        <span data-i18n="skills_sub">aktif kullandığım yığın</span>
       </div>
       <div class="skills-grid">
         <div class="skill-box">
-          <h3>Diller</h3>
-          <p>Python<br />Go (Temel)<br />SQL<br />HTML / CSS / JS</p>
+          <h3 data-i18n="sk_lang">Diller</h3>
+          <p data-i18n-html="sk_lang_list">Python<br />Go (Temel)<br />SQL<br />HTML / CSS / JS</p>
         </div>
         <div class="skill-box">
-          <h3>Web &amp; Veri</h3>
+          <h3 data-i18n="sk_web">Web &amp; Veri</h3>
           <p>Flask<br />PostgreSQL<br />HTTP / REST<br />Docker</p>
         </div>
         <div class="skill-box">
-          <h3>Güvenlik</h3>
+          <h3 data-i18n="sk_sec">Güvenlik</h3>
           <p>OWASP Top 10<br />Burp Suite<br />Nmap<br />PortSwigger Labs</p>
         </div>
         <div class="skill-box">
-          <h3>Sistem</h3>
-          <p>Linux (Ubuntu)<br />Git / GitHub<br />Windows CLI<br />İngilizce (B2)</p>
+          <h3 data-i18n="sk_sys">Sistem</h3>
+          <p data-i18n-html="sk_sys_list">Linux (Ubuntu)<br />Git / GitHub<br />Windows CLI<br />İngilizce (B2)</p>
         </div>
       </div>
     </section>
@@ -725,14 +768,14 @@
     <!-- BLOG / NOTES -->
     <section id="yazilar">
       <div class="section-head">
-        <h2>Notlar &amp; Yazılar</h2>
-        <span>öğrendiklerimi yazıya döküyorum</span>
+        <h2 data-i18n="posts_title">Notlar &amp; Yazılar</h2>
+        <span data-i18n="posts_sub">öğrendiklerimi yazıya döküyorum</span>
       </div>
       <div class="post-card" id="openPostBtn" role="button" tabindex="0">
         <div>
-          <div class="post-meta">29 Aralık 2026 · 3 dk okuma · Python / AppSec</div>
-          <div class="post-title">AI'a Log Atarken Veri Sızdırmamak: Sıfır Bağımlılıklı <code>shield</code> CLI Aracını Nasıl Yazdım?</div>
-          <div class="post-excerpt">
+          <div class="post-meta" data-i18n="post_meta">29 Aralık 2026 · 3 dk okuma · Python / AppSec</div>
+          <div class="post-title" data-i18n-html="post_title">AI'a Log Atarken Veri Sızdırmamak: Sıfır Bağımlılıklı <code>shield</code> CLI Aracını Nasıl Yazdım?</div>
+          <div class="post-excerpt" data-i18n="post_excerpt">
             Hash yerine geri çevrilebilir maskeleme, &lt;IP_1&gt; vs &lt;IP_10&gt; çakışması, atomik dosya yazma ve --clip pano modu üzerine kısa teknik notlar.
           </div>
         </div>
@@ -743,9 +786,9 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>© 2026 Arda Kerem Çelik · Ondokuz Mayıs Üniversitesi (2025–2027)</div>
+      <div data-i18n="footer_copy">© 2026 Arda Kerem Çelik · Ondokuz Mayıs Üniversitesi (2025–2027)</div>
       <div class="footer-links">
-        <a href="mailto:ardakeremcelik@gmail.com">E-posta</a>
+        <a href="mailto:ardakeremcelik@gmail.com" data-i18n="footer_email">E-posta</a>
         <a href="https://github.com/ardkc" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/arda-kerem-%C3%A7elik-0a5266378/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
@@ -757,84 +800,229 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-head">
         <div>
-          <div class="post-meta">29 Aralık 2026 · Python / AppSec</div>
-          <h2 id="modalTitle" style="font-size: 1.25rem; margin-top: 4px;">
+          <div class="post-meta" data-i18n="modal_meta">29 Aralık 2026 · Python / AppSec</div>
+          <h2 id="modalTitle" style="font-size: 1.25rem; margin-top: 4px;" data-i18n-html="modal_title">
             AI'a Log Atarken Veri Sızdırmamak: <code>shield</code> CLI Aracını Nasıl Yazdım?
           </h2>
         </div>
-        <button class="modal-close" id="closeModalBtn" type="button">ESC / Kapat</button>
+        <button class="modal-close" id="closeModalBtn" type="button" data-i18n="modal_close">ESC / Kapat</button>
       </div>
-      <div class="modal-content">
-        <p>
-          Hata çıktısını AI'a atarken içinde IP, token ya da mail kalıp kalmadığına bakmak hep uğraştırıyordu. Ben de kopyaladığımda bunları yerelde maskeleyip geri çözen küçük bir CLI yazdım. Ancak bu logların içinde çoğu zaman gerçek IP adresleri, <code>Authorization</code>
-          header değerleri, API anahtarları veya e-postalar da dışarı gidiyor.
-        </p>
-        <p>
-          Bunu elle sansürlemek yerine yerel çalışan ve <strong>hiçbir harici kütüphane gerektirmeyen</strong>
-          küçük bir Python CLI aracı geliştirdim: <strong>shield</strong>.
-        </p>
-        <h3>Neden Hash Değil de Geri Çevrilebilir Maskeleme?</h3>
-        <p>
-          Hash tek yönlüdür; AI size etiketli bir çözüm döndüğünde gerçek IP'yi tekrar yerine koyamazsınız.
-          Bu yüzden <code>shield</code> yer tutucu eşleştirme (<code>&lt;IP_1&gt;</code>, <code>&lt;TOKEN_1&gt;</code>,
-          <code>&lt;EMAIL_1&gt;</code>) kullanır ve eşleşmeyi yalnızca yerelde kalan <code>.shield_map.json</code>
-          dosyasında tutar.
-        </p>
-        <h3>Öne Çıkan 3 Teknik Detay</h3>
-        <ul>
-          <li><strong>&lt;IP_1&gt; vs &lt;IP_10&gt; çakışması:</strong> Basit <code>replace()</code> yerine tüm yer tutucuları uzundan kısaya sıralayıp <code>re.escape</code> ile tek geçişli regex kullanarak bozulmayı ve çift dönüşümü önledim.</li>
-          <li><strong>Öncelik sırası ve güvenli kayıt:</strong> Header/JWT/Token kuralları IP ve e-postadan önce çalışır; <code>ipaddress</code> doğrulaması sahte IP'leri ve <code>127.0.0.1</code>'i atlar. Eşleşme dosyası <code>os.replace</code> ve <code>0o600</code> izinleriyle atomik yazılır.</li>
-          <li><strong>Sürtünmeyi azaltan <code>--clip</code> modu:</strong> Dosya oluşturmadan doğrudan panoyu maskeleyip geri çözmek için Windows, macOS ve Linux uyumlu sıfır bağımlılıklı pano desteği ekledim.</li>
-        </ul>
-        <pre>shield mask --clip    # Panoyu maskeleyip tekrar panoya yazar
-shield unmask --clip  # AI cevabını panodan okuyup geri çözer
-shield clear          # Eşleşme dosyasını temizler</pre>
-        <p>
-          Proje 14 birim testi (<code>unittest</code>) ve <code>pyproject.toml</code> kurulumuyla GitHub'da
-          geliştirilmeye hazır durumda.
-        </p>
-      </div>
+      <div class="modal-content" id="modalBody"></div>
     </div>
   </div>
 
   <script>
-    const demoStates = {
-      before: `[ERROR] <span class="hl-secret">185.42.19.88</span> sunucusuna bağlanılamadı (local debug: 127.0.0.1)
+    const translations = {
+      tr: {
+        nav_demo: "Demo",
+        nav_projects: "Projeler",
+        nav_skills: "Yetenekler",
+        nav_posts: "Yazılar",
+        hero_pill: "Ankara, TR · AppSec & Backend",
+        hero_subtitle: "Bilgisayar Programcılığı Öğrencisi · Güvenlik Araçları Geliştiriyorum",
+        hero_desc: "OMÜ'de Bilgisayar Programcılığı okuyorum. Web güvenliği ve backend tarafıyla uğraşıyorum; genelde Python ve biraz Go ile kendi işime yarayan küçük araçlar yazıyorum.",
+        btn_projects: "Projeleri İncele",
+        btn_email: "E-postayı Kopyala",
+        btn_email_copied: "Kopyalandı ✓",
+        demo_title: "Canlı Mantık: <code>shield</code> Nasıl Çalışır?",
+        demo_sub: "sıfır bağımlılık · yerel maskeleme",
+        tab_before: "1. Önce (Ham Log)",
+        tab_masked: "2. Maskelenmiş (AI'a Giden)",
+        tab_unmasked: "3. Geri Çözülmüş",
+        proj_title: "Projeler",
+        proj_sub: "seçilmiş çalışmalar",
+        shield_badge: "v0.2.0 · 14/14 Test",
+        shield_desc: "AI araçlarına log, config veya hata çıktısı gönderirken IP, API key, JWT ve Authorization/Cookie değerlerini yerel ve geri çevrilebilir şekilde maskeleyen CLI aracı.",
+        shield_li1: "Tamamen Python standart kütüphanesi (sıfır dış bağımlılık).",
+        shield_li2: "Atomik dosya yazma (<code>os.replace</code>, <code>0o600</code>) ve <code>ipaddress</code> doğrulaması.",
+        shield_li3: "<code>&lt;IP_1&gt;</code> / <code>&lt;IP_10&gt;</code> çakışmasını önleyen tek geçişli <code>unmask</code> motoru.",
+        shield_li4: "Çapraz platform pano desteği (<code>--clip</code>) ve <code>pyproject.toml</code> kurulumu.",
+        recon_desc: "Belirlenen hedefler üzerinde çok iş parçacıklı (multi-threaded) çalışan, zafiyet keşfi ve bilgi ifşası (Information Disclosure) analizi yapan tarama motoru ve canlı izleme paneli.",
+        recon_li1: "Çok iş parçacıklı yapı ile hızlı hedef tarama.",
+        recon_li2: "Tarama sonuçlarını anlık takip etmek için Flask tabanlı web dashboard.",
+        recon_li3: "HTTP durum kodu ve içerik boyutu karşılaştırmasıyla sahte pozitif (false-positive) azaltma.",
+        skills_title: "Teknik Yetenekler",
+        skills_sub: "aktif kullandığım yığın",
+        sk_lang: "Diller",
+        sk_lang_list: "Python<br />Go (Temel)<br />SQL<br />HTML / CSS / JS",
+        sk_web: "Web & Veri",
+        sk_sec: "Güvenlik",
+        sk_sys: "Sistem",
+        sk_sys_list: "Linux (Ubuntu)<br />Git / GitHub<br />Windows CLI<br />İngilizce (B2)",
+        posts_title: "Notlar & Yazılar",
+        posts_sub: "öğrendiklerimi yazıya döküyorum",
+        post_meta: "29 Aralık 2026 · 3 dk okuma · Python / AppSec",
+        post_title: "AI'a Log Atarken Veri Sızdırmamak: Sıfır Bağımlılıklı <code>shield</code> CLI Aracını Nasıl Yazdım?",
+        post_excerpt: "Hash yerine geri çevrilebilir maskeleme, <IP_1> vs <IP_10> çakışması, atomik dosya yazma ve --clip pano modu üzerine kısa teknik notlar.",
+        footer_copy: "© 2026 Arda Kerem Çelik · Ondokuz Mayıs Üniversitesi (2025–2027)",
+        footer_email: "E-posta",
+        modal_meta: "29 Aralık 2026 · Python / AppSec",
+        modal_title: "AI'a Log Atarken Veri Sızdırmamak: <code>shield</code> CLI Aracını Nasıl Yazdım?",
+        modal_close: "ESC / Kapat",
+        modal_body: `
+          <p>Hata çıktısını AI'a atarken içinde IP, token ya da mail kalıp kalmadığına bakmak hep uğraştırıyordu. Ben de kopyaladığımda bunları yerelde maskeleyip geri çözen ve <strong>hiçbir harici kütüphane gerektirmeyen</strong> küçük bir Python CLI yazdım: <strong>shield</strong>.</p>
+          <h3>Neden Hash Değil de Geri Çevrilebilir Maskeleme?</h3>
+          <p>Hash tek yönlüdür; AI size etiketli bir çözüm döndüğünde gerçek IP'yi tekrar yerine koyamazsınız. Bu yüzden <code>shield</code> yer tutucu eşleştirme (<code>&lt;IP_1&gt;</code>, <code>&lt;TOKEN_1&gt;</code>, <code>&lt;EMAIL_1&gt;</code>) kullanır ve eşleşmeyi yalnızca yerelde kalan <code>.shield_map.json</code> dosyasında tutar.</p>
+          <h3>Öne Çıkan 3 Teknik Detay</h3>
+          <ul>
+            <li><strong>&lt;IP_1&gt; vs &lt;IP_10&gt; çakışması:</strong> Basit <code>replace()</code> yerine tüm yer tutucuları uzundan kısaya sıralayıp <code>re.escape</code> ile tek geçişli regex kullanarak bozulmayı ve çift dönüşümü önledim.</li>
+            <li><strong>Öncelik sırası ve güvenli kayıt:</strong> Header/JWT/Token kuralları IP ve e-postadan önce çalışır; <code>ipaddress</code> doğrulaması sahte IP'leri ve <code>127.0.0.1</code>'i atlar. Eşleşme dosyası <code>os.replace</code> ve <code>0o600</code> izinleriyle atomik yazılır.</li>
+            <li><strong>Sürtünmeyi azaltan <code>--clip</code> modu:</strong> Dosya oluşturmadan doğrudan panoyu maskeleyip geri çözmek için Windows, macOS ve Linux uyumlu sıfır bağımlılıklı pano desteği ekledim.</li>
+          </ul>
+          <pre>shield mask --clip    # Panoyu maskeleyip tekrar panoya yazar
+shield unmask --clip  # AI cevabını panodan okuyup geri çözer
+shield clear          # Eşleşme dosyasını temizler</pre>
+          <p>Proje 14 birim testi (<code>unittest</code>) ve <code>pyproject.toml</code> kurulumuyla GitHub'da geliştirilmeye hazır durumda.</p>
+        `,
+        demo: {
+          before: `[ERROR] <span class="hl-secret">185.42.19.88</span> sunucusuna bağlanılamadı (local debug: 127.0.0.1)
 Authorization: Bearer <span class="hl-secret">sk-proj-98a7sd98f7asd98f7asd98f7</span>
 Kullanıcı: <span class="hl-secret">admin@sirket.com</span>
 Tekrar denendi: <span class="hl-secret">185.42.19.88</span><span class="hl-note"># Dikkat: Bu hali direkt yapıştırıldığında gerçek IP, token ve e-posta dışarı çıkar.</span>`,
-      masked: `[ERROR] <span class="hl-mask">&lt;IP_1&gt;</span> sunucusuna bağlanılamadı (local debug: 127.0.0.1)
+          masked: `[ERROR] <span class="hl-mask">&lt;IP_1&gt;</span> sunucusuna bağlanılamadı (local debug: 127.0.0.1)
 Authorization: <span class="hl-mask">&lt;TOKEN_1&gt;</span>
 Kullanıcı: <span class="hl-mask">&lt;EMAIL_1&gt;</span>
 Tekrar denendi: <span class="hl-mask">&lt;IP_1&gt;</span><span class="hl-note"># AI'a giden sürüm: 127.0.0.1 korundu, aynı IP her yerde &lt;IP_1&gt; oldu, Authorization başlığı kaldı.</span>`,
-      unmasked: `[AI ÇÖZÜM] 185.42.19.88 adresindeki port kapalı olabilir.
+          unmasked: `[AI ÇÖZÜM] 185.42.19.88 adresindeki port kapalı olabilir.
 admin@sirket.com kullanıcısının yetkisini ve Authorization header değerini kontrol et.
 Test komutu: curl -I http://185.42.19.88:8080<span class="hl-note"># shield unmask --clip sonrası yerelde otomatik geri çevrilen cevap.</span>`
+        }
+      },
+      en: {
+        nav_demo: "Demo",
+        nav_projects: "Projects",
+        nav_skills: "Skills",
+        nav_posts: "Notes",
+        hero_pill: "Ankara, TR · AppSec & Backend",
+        hero_subtitle: "Computer Programming Student · Building Security Tools",
+        hero_desc: "I study Computer Programming at OMU. I focus on web security and backend development, usually writing small practical tools in Python and a bit of Go.",
+        btn_projects: "View Projects",
+        btn_email: "Copy Email",
+        btn_email_copied: "Copied ✓",
+        demo_title: "Live Logic: How <code>shield</code> Works",
+        demo_sub: "zero dependencies · local masking",
+        tab_before: "1. Before (Raw Log)",
+        tab_masked: "2. Masked (Sent to AI)",
+        tab_unmasked: "3. Unmasked",
+        proj_title: "Projects",
+        proj_sub: "selected work",
+        shield_badge: "v0.2.0 · 14/14 Tests",
+        shield_desc: "A zero-dependency CLI tool that locally and reversibly masks IPs, API keys, JWTs, and Authorization/Cookie values before pasting logs or configs into AI tools.",
+        shield_li1: "Pure Python standard library (zero external dependencies).",
+        shield_li2: "Atomic file writes (<code>os.replace</code>, <code>0o600</code>) and <code>ipaddress</code> validation.",
+        shield_li3: "Single-pass <code>unmask</code> engine preventing <code>&lt;IP_1&gt;</code> / <code>&lt;IP_10&gt;</code> collisions.",
+        shield_li4: "Cross-platform clipboard mode (<code>--clip</code>) and <code>pyproject.toml</code> packaging.",
+        recon_desc: "A multi-threaded vulnerability scanner and live monitoring dashboard built to analyze targets for reconnaissance and Information Disclosure.",
+        recon_li1: "Fast target scanning with a multi-threaded architecture.",
+        recon_li2: "Flask-based web dashboard for real-time scan monitoring.",
+        recon_li3: "HTTP status code and content-length checks to reduce false positives.",
+        skills_title: "Technical Skills",
+        skills_sub: "current stack",
+        sk_lang: "Languages",
+        sk_lang_list: "Python<br />Go (Basic)<br />SQL<br />HTML / CSS / JS",
+        sk_web: "Web & Data",
+        sk_sec: "Security",
+        sk_sys: "System",
+        sk_sys_list: "Linux (Ubuntu)<br />Git / GitHub<br />Windows CLI<br />English (B2)",
+        posts_title: "Notes & Posts",
+        posts_sub: "writing down what I learn",
+        post_meta: "Dec 29, 2026 · 3 min read · Python / AppSec",
+        post_title: "Stopping Data Leaks to AI: How I Built the Zero-Dependency <code>shield</code> CLI",
+        post_excerpt: "Short technical notes on reversible masking vs hashing, <IP_1> vs <IP_10> collisions, atomic file writes, and the --clip clipboard workflow.",
+        footer_copy: "© 2026 Arda Kerem Çelik · Ondokuz Mayıs University (2025–2027)",
+        footer_email: "Email",
+        modal_meta: "Dec 29, 2026 · Python / AppSec",
+        modal_title: "Stopping Data Leaks to AI: How I Built the <code>shield</code> CLI",
+        modal_close: "ESC / Close",
+        modal_body: `
+          <p>Whenever I pasted an error log into an AI tool, checking for leftover IPs, tokens, or emails got annoying fast. So I wrote a small, <strong>zero-dependency Python CLI</strong> that masks sensitive data locally and reverses it on the way back: <strong>shield</strong>.</p>
+          <h3>Why Reversible Masking Instead of Hashing?</h3>
+          <p>Hashing is one-way; once an AI responds with a fix, you can't easily swap the real IP back in. <code>shield</code> uses placeholders (<code>&lt;IP_1&gt;</code>, <code>&lt;TOKEN_1&gt;</code>, <code>&lt;EMAIL_1&gt;</code>) and keeps the mapping strictly inside a local <code>.shield_map.json</code> file.</p>
+          <h3>3 Key Technical Details</h3>
+          <ul>
+            <li><strong>&lt;IP_1&gt; vs &lt;IP_10&gt; collision:</strong> Instead of naive <code>replace()</code>, placeholders are sorted longest-first and replaced with a single-pass <code>re.escape</code> regex to prevent corruption and double replacement.</li>
+            <li><strong>Rule priority &amp; safe writes:</strong> Header/JWT/Token rules run before IPs and emails; <code>ipaddress</code> validation filters invalid matches and skips <code>127.0.0.1</code>. Map files are written atomically using <code>os.replace</code> with <code>0o600</code> permissions.</li>
+            <li><strong>Low-friction <code>--clip</code> mode:</strong> Added zero-dependency clipboard support across Windows, macOS, and Linux so you never have to create temporary files.</li>
+          </ul>
+          <pre>shield mask --clip    # Masks clipboard content in place
+shield unmask --clip  # Restores real values from AI reply
+shield clear          # Removes the local mapping file</pre>
+          <p>Backed by 14 unit tests (<code>unittest</code>) and installable locally via <code>pyproject.toml</code>.</p>
+        `,
+        demo: {
+          before: `[ERROR] Connection failed to <span class="hl-secret">185.42.19.88</span> (local debug: 127.0.0.1)
+Authorization: Bearer <span class="hl-secret">sk-proj-98a7sd98f7asd98f7asd98f7</span>
+User: <span class="hl-secret">admin@company.com</span>
+Retried: <span class="hl-secret">185.42.19.88</span><span class="hl-note"># Warning: Pasting this directly leaks the real IP, token, and email.</span>`,
+          masked: `[ERROR] Connection failed to <span class="hl-mask">&lt;IP_1&gt;</span> (local debug: 127.0.0.1)
+Authorization: <span class="hl-mask">&lt;TOKEN_1&gt;</span>
+User: <span class="hl-mask">&lt;EMAIL_1&gt;</span>
+Retried: <span class="hl-mask">&lt;IP_1&gt;</span><span class="hl-note"># Sent to AI: 127.0.0.1 stays untouched, repeated IPs share &lt;IP_1&gt;, Authorization header name stays intact.</span>`,
+          unmasked: `[AI FIX] The port on 185.42.19.88 might be closed.
+Check permissions for admin@company.com and the Authorization header value.
+Test command: curl -I http://185.42.19.88:8080<span class="hl-note"># Automatically restored locally after running shield unmask --clip.</span>`
+        }
+      }
     };
+
+    let currentLang = localStorage.getItem("site_lang") || "tr";
+    let currentTab = "before";
 
     const demoOutput = document.getElementById("demoOutput");
     const tabButtons = document.querySelectorAll(".tab-btn");
+    const modalBody = document.getElementById("modalBody");
+    const langToggle = document.getElementById("langToggle");
+    const langTr = document.getElementById("langTr");
+    const langEn = document.getElementById("langEn");
 
-    function setTab(key) {
-      demoOutput.innerHTML = demoStates[key];
+    function renderDemo() {
+      demoOutput.innerHTML = translations[currentLang].demo[currentTab];
       tabButtons.forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tab === key);
+        btn.classList.toggle("active", btn.dataset.tab === currentTab);
       });
     }
 
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("site_lang", lang);
+      document.documentElement.lang = lang;
+
+      const t = translations[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (t[key] !== undefined) el.textContent = t[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.dataset.i18nHtml;
+        if (t[key] !== undefined) el.innerHTML = t[key];
+      });
+
+      modalBody.innerHTML = t.modal_body;
+      langTr.classList.toggle("active-lang", lang === "tr");
+      langEn.classList.toggle("active-lang", lang === "en");
+      renderDemo();
+    }
+
     tabButtons.forEach((btn) => {
-      btn.addEventListener("click", () => setTab(btn.dataset.tab));
+      btn.addEventListener("click", () => {
+        currentTab = btn.dataset.tab;
+        renderDemo();
+      });
     });
-    setTab("before");
+
+    langToggle.addEventListener("click", () => {
+      applyLanguage(currentLang === "tr" ? "en" : "tr");
+    });
 
     // Copy email
     const copyBtn = document.getElementById("copyEmailBtn");
     copyBtn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText("ardakeremcelik@gmail.com");
-        const old = copyBtn.textContent;
-        copyBtn.textContent = "Kopyalandı ✓";
-        setTimeout(() => (copyBtn.textContent = old), 1600);
+        copyBtn.textContent = translations[currentLang].btn_email_copied;
+        setTimeout(() => {
+          copyBtn.textContent = translations[currentLang].btn_email;
+        }, 1600);
       } catch {
         copyBtn.textContent = "ardakeremcelik@gmail.com";
       }
@@ -866,6 +1054,9 @@ Test komutu: curl -I http://185.42.19.88:8080<span class="hl-note"># shield unma
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && postModal.classList.contains("open")) closeModal();
     });
+
+    // Init
+    applyLanguage(currentLang);
   </script>
 </body>
 </html>
