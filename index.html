@@ -1247,31 +1247,65 @@ Test command: curl -I http://185.42.19.88:8080<span class="hl-note"># Automatica
       if (!ctx) return;
 
       const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-      const tokens = [
-        "0", "1", "0x7f", "0x2a", "ff", "a1", "GET", "HTTP", "200",
-        "U+200B", "BOM", "[OK]", "sudo", "{}", "//", "::", "=>", "EOF",
-        "TLS", "CLI", "JSON", "0600", "127.0.0.1"
+      const tokenPool = [
+        // HTTP & Recon
+        "GET /", "POST /api", "200 OK", "403", "404", "429", "/.env",
+        "/.git/config", "robots.txt", "HEAD", "TLS1.3", "127.0.0.1:5000",
+        // AppSec & Unicode
+        "U+200B", "U+202E", "U+FEFF", "[OK]", "[WARN]", "[FOUND]",
+        "[LOW]", "[CRIT]", "CVE", "XSS", "SQLi", "CSRF", "SSRF",
+        // Terminal & Code
+        "0x7f", "0x1a", "0xff", "chmod", "grep", "curl", "json",
+        "async", "await", "lock", "thread", "diff", "sha256",
+        "{}", "//", "::", "->", "=>"
       ];
-      const fontSize = 12;
-      const colSpacing = 76;
+      const fontSize = 13;
+      const lineStep = 22;
+      const colSpacing = 54;
+      const greenRgb = "63, 185, 80";
       let width = 0;
       let height = 0;
       let streams = [];
       let rafId = null;
 
-      function createStream(x, randomY) {
-        const len = 4 + Math.floor(Math.random() * 5);
+      function randomHex() {
+        return "0x" + Math.floor(Math.random() * 0x10000).toString(16).padStart(4, "0");
+      }
+
+      function randomBits() {
+        const len = 3 + Math.floor(Math.random() * 4);
+        let out = "";
+        for (let i = 0; i < len; i++) {
+          out += Math.random() < 0.5 ? "0" : "1";
+        }
+        return out;
+      }
+
+      function pickToken() {
+        const r = Math.random();
+        if (r < 0.16) return randomHex();
+        if (r < 0.30) return randomBits();
+        return tokenPool[Math.floor(Math.random() * tokenPool.length)];
+      }
+
+      function createStream(baseX, randomY) {
+        const len = 5 + Math.floor(Math.random() * 6);
         const items = [];
         for (let i = 0; i < len; i++) {
-          items.push(tokens[Math.floor(Math.random() * tokens.length)]);
+          items.push(pickToken());
         }
+        const delayPx = Math.random() * 420;
         return {
-          x,
-          y: randomY ? Math.random() * (height + 200) - 100 : -len * 22 - Math.random() * 240,
-          speed: 0.22 + Math.random() * 0.28,
-          alpha: 0.06 + Math.random() * 0.06,
-          items,
-          isAccent: Math.random() < 0.28
+          baseX,
+          x: baseX + (Math.random() * 14 - 7),
+          y: randomY
+            ? Math.random() * (height + 320) - 220
+            : -len * lineStep - delayPx,
+          speed: 0.28 + Math.random() * 0.42,
+          alpha: 0.18 + Math.random() * 0.14,
+          headAlpha: 0.40 + Math.random() * 0.05,
+          delayFrames: randomY ? 0 : Math.floor(Math.random() * 90),
+          items
         };
       }
 
@@ -1287,11 +1321,13 @@ Test command: curl -I http://185.42.19.88:8080<span class="hl-note"># Automatica
         ctx.font = fontSize + 'px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace';
         ctx.textBaseline = "top";
 
-        const cols = Math.max(4, Math.floor(width / colSpacing));
+        const cols = Math.max(8, Math.floor(width / colSpacing));
         streams = [];
         for (let i = 0; i < cols; i++) {
-          if (Math.random() < 0.72) {
-            streams.push(createStream(i * colSpacing + 14, true));
+          const baseX = i * colSpacing + 10;
+          streams.push(createStream(baseX, true));
+          if (Math.random() < 0.35) {
+            streams.push(createStream(baseX, true));
           }
         }
       }
@@ -1300,19 +1336,28 @@ Test command: curl -I http://185.42.19.88:8080<span class="hl-note"># Automatica
         ctx.clearRect(0, 0, width, height);
         for (let s = 0; s < streams.length; s++) {
           const st = streams[s];
-          const colorBase = st.isAccent ? "63, 185, 80" : "139, 148, 158";
+          if (advance && st.delayFrames > 0) {
+            st.delayFrames -= 1;
+            continue;
+          }
+          const lastIdx = st.items.length - 1;
           for (let i = 0; i < st.items.length; i++) {
-            const py = st.y + i * 20;
-            if (py > -24 && py < height + 24) {
-              const fade = i === st.items.length - 1 ? 1 : 0.62;
-              ctx.fillStyle = "rgba(" + colorBase + ", " + (st.alpha * fade).toFixed(3) + ")";
+            const py = st.y + i * lineStep;
+            if (py > -26 && py < height + 26) {
+              const isHead = i === lastIdx;
+              const fade = isHead ? st.headAlpha : st.alpha * (0.55 + 0.45 * (i / Math.max(1, lastIdx)));
+              ctx.fillStyle = "rgba(" + greenRgb + ", " + fade.toFixed(3) + ")";
               ctx.fillText(st.items[i], st.x, py);
             }
           }
           if (advance) {
             st.y += st.speed;
-            if (st.y - 20 > height + 40) {
-              streams[s] = createStream(st.x, false);
+            if (Math.random() < 0.015) {
+              const idx = Math.floor(Math.random() * st.items.length);
+              st.items[idx] = pickToken();
+            }
+            if (st.y - lineStep > height + 40) {
+              streams[s] = createStream(st.baseX, false);
             }
           }
         }
