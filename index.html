@@ -1259,9 +1259,9 @@ Test command: curl -I http://185.42.19.88:8080<span class="hl-note"># Automatica
         "async", "await", "lock", "thread", "diff", "sha256",
         "{}", "//", "::", "->", "=>"
       ];
-      const fontSize = 13;
-      const lineStep = 22;
-      const colSpacing = 54;
+      const fontSize = 12;
+      const lineStep = 20;
+      const colSpacing = 88;
       const greenRgb = "63, 185, 80";
       let width = 0;
       let height = 0;
@@ -1301,10 +1301,10 @@ Test command: curl -I http://185.42.19.88:8080<span class="hl-note"># Automatica
           y: randomY
             ? Math.random() * (height + 320) - 220
             : -len * lineStep - delayPx,
-          speed: 0.28 + Math.random() * 0.42,
-          alpha: 0.18 + Math.random() * 0.14,
-          headAlpha: 0.40 + Math.random() * 0.05,
-          delayFrames: randomY ? 0 : Math.floor(Math.random() * 90),
+          speed: 0.22 + Math.random() * 0.28,
+          alpha: 0.08 + Math.random() * 0.06,
+          headAlpha: 0.16 + Math.random() * 0.04,
+          delayFrames: randomY ? 0 : Math.floor(Math.random() * 110),
           items
         };
       }
@@ -1321,15 +1321,21 @@ Test command: curl -I http://185.42.19.88:8080<span class="hl-note"># Automatica
         ctx.font = fontSize + 'px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace';
         ctx.textBaseline = "top";
 
-        const cols = Math.max(8, Math.floor(width / colSpacing));
+        const cols = Math.max(5, Math.floor(width / colSpacing));
         streams = [];
         for (let i = 0; i < cols; i++) {
-          const baseX = i * colSpacing + 10;
-          streams.push(createStream(baseX, true));
-          if (Math.random() < 0.35) {
-            streams.push(createStream(baseX, true));
+          if (Math.random() < 0.80) {
+            streams.push(createStream(i * colSpacing + 14, true));
           }
         }
+      }
+
+      function centerFadeMultiplier(x) {
+        const half = width / 2;
+        if (half <= 0) return 1;
+        const distNorm = Math.min(1, Math.abs(x - half) / half);
+        // Stronger fade across the center content column, clearer on left/right edges
+        return 0.30 + 0.70 * Math.pow(distNorm, 1.35);
       }
 
       function drawFrame(advance) {
@@ -1340,12 +1346,14 @@ Test command: curl -I http://185.42.19.88:8080<span class="hl-note"># Automatica
             st.delayFrames -= 1;
             continue;
           }
+          const edgeFactor = centerFadeMultiplier(st.x);
           const lastIdx = st.items.length - 1;
           for (let i = 0; i < st.items.length; i++) {
             const py = st.y + i * lineStep;
-            if (py > -26 && py < height + 26) {
+            if (py > -24 && py < height + 24) {
               const isHead = i === lastIdx;
-              const fade = isHead ? st.headAlpha : st.alpha * (0.55 + 0.45 * (i / Math.max(1, lastIdx)));
+              const base = isHead ? st.headAlpha : st.alpha * (0.55 + 0.45 * (i / Math.max(1, lastIdx)));
+              const fade = base * edgeFactor;
               ctx.fillStyle = "rgba(" + greenRgb + ", " + fade.toFixed(3) + ")";
               ctx.fillText(st.items[i], st.x, py);
             }
