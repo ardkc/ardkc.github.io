@@ -7,16 +7,15 @@
   <meta name="description" content="Arda Kerem Çelik — Bilgisayar Programcılığı öğrencisi, AppSec & Backend geliştirici. Projeler, güvenlik araçları ve teknik notlar." />
   <style>
     :root {
-      --bg: #0b0f14;
-      --bg-elevated: #111820;
-      --bg-card: #131b24;
-      --border: #202c3a;
-      --border-hover: #2f4257;
+      --bg: #0a0b0d;
+      --bg-elevated: #0e1014;
+      --bg-card: #111317;
+      --border: #23272f;
+      --border-hover: #353b47;
       --text: #e6edf3;
-      --muted: #8b9bb0;
-      --accent: #38e59a;
-      --accent-dim: rgba(56, 229, 154, 0.12);
-      --accent-2: #58a6ff;
+      --muted: #8b949e;
+      --accent: #3fb950;
+      --accent-dim: rgba(63, 185, 80, 0.1);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
     }
@@ -37,9 +36,17 @@
       color: var(--text);
       line-height: 1.65;
       min-height: 100vh;
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(56, 229, 154, 0.06), transparent 35%),
-        radial-gradient(circle at 85% 25%, rgba(88, 166, 255, 0.06), transparent 38%);
+      position: relative;
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+      display: block;
     }
 
     a {
@@ -59,8 +66,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      backdrop-filter: blur(12px);
-      background: rgba(11, 15, 20, 0.82);
+      background: #0a0b0d;
       border-bottom: 1px solid var(--border);
     }
 
@@ -107,12 +113,12 @@
       font-size: 0.78rem;
       font-weight: 600;
       padding: 5px 10px;
-      border-radius: 7px;
+      border-radius: 3px;
       border: 1px solid var(--border);
       background: var(--bg-elevated);
       color: var(--text);
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: border-color 0.16s ease, color 0.16s ease;
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -145,24 +151,17 @@
       font-size: 0.78rem;
       color: var(--accent);
       background: var(--accent-dim);
-      border: 1px solid rgba(56, 229, 154, 0.28);
-      padding: 5px 12px;
-      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 3px;
       margin-bottom: 22px;
     }
 
     .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
       background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
     }
 
     h1 {
@@ -175,7 +174,7 @@
     .subtitle {
       font-family: var(--mono);
       font-size: clamp(0.95rem, 2.2vw, 1.12rem);
-      color: var(--accent-2);
+      color: var(--muted);
       margin-bottom: 22px;
     }
 
@@ -212,36 +211,37 @@
       align-items: center;
       gap: 8px;
       padding: 10px 18px;
-      border-radius: 8px;
+      border-radius: 3px;
       font-size: 0.92rem;
       font-weight: 600;
       border: 1px solid var(--border);
       background: var(--bg-elevated);
       color: var(--text);
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
     }
 
     .btn:hover {
       border-color: var(--border-hover);
-      transform: translateY(-1px);
+      color: var(--accent);
     }
 
     .btn-primary {
       background: var(--accent);
-      color: #06130d;
+      color: #0a0b0d;
       border-color: var(--accent);
     }
 
     .btn-primary:hover {
-      filter: brightness(1.06);
-      border-color: var(--accent);
+      background: #46c459;
+      color: #0a0b0d;
+      border-color: #46c459;
     }
 
     /* SECTIONS */
     section {
       padding: 44px 0;
-      border-top: 1px solid rgba(32, 44, 58, 0.7);
+      border-top: 1px solid var(--border);
     }
 
     .section-head {
@@ -265,9 +265,9 @@
 
     /* TERMINAL DEMO */
     .terminal {
-      background: #080c11;
+      background: #0d0f13;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 4px;
       overflow: hidden;
     }
 
@@ -276,7 +276,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 10px 14px;
-      background: #10161e;
+      background: #111317;
       border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
       gap: 10px;
@@ -292,15 +292,16 @@
     }
 
     .window-dots i {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
       display: inline-block;
+      background: #2f3540;
     }
 
-    .d-red { background: #ff5f56; }
-    .d-yellow { background: #ffbd2e; }
-    .d-green { background: #27c93f; }
+    .d-red { background: #3b3f4a; }
+    .d-yellow { background: #3b3f4a; }
+    .d-green { background: var(--accent); }
 
     .demo-tabs {
       display: flex;
@@ -312,17 +313,17 @@
       font-family: var(--mono);
       font-size: 0.76rem;
       padding: 5px 10px;
-      border-radius: 6px;
+      border-radius: 3px;
       border: 1px solid var(--border);
       background: transparent;
       color: var(--muted);
       cursor: pointer;
-      transition: 0.15s;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
     }
 
     .tab-btn.active {
       background: var(--accent-dim);
-      border-color: rgba(56, 229, 154, 0.4);
+      border-color: var(--accent);
       color: var(--accent);
     }
 
@@ -333,21 +334,23 @@
       line-height: 1.7;
       overflow-x: auto;
       white-space: pre-wrap;
-      color: #c9d6e3;
+      color: #c9d1d9;
     }
 
     .hl-secret {
-      color: #ff8b82;
-      background: rgba(255, 95, 86, 0.12);
+      color: #e6edf3;
+      background: rgba(139, 148, 158, 0.16);
+      border: 1px solid #353b47;
       padding: 1px 5px;
-      border-radius: 4px;
+      border-radius: 2px;
     }
 
     .hl-mask {
       color: var(--accent);
       background: var(--accent-dim);
+      border: 1px solid rgba(63, 185, 80, 0.35);
       padding: 1px 5px;
-      border-radius: 4px;
+      border-radius: 2px;
     }
 
     .hl-note {
@@ -367,17 +370,16 @@
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 4px;
       padding: 22px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      transition: border-color 0.2s, transform 0.2s;
+      transition: border-color 0.16s ease;
     }
 
     .card:hover {
       border-color: var(--border-hover);
-      transform: translateY(-2px);
     }
 
     .card-top {
@@ -392,12 +394,34 @@
       font-weight: 700;
     }
 
+    .card-title a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.16s ease;
+    }
+
+    .card-title a:hover {
+      color: var(--accent);
+    }
+
+    .card-title .ext-icon {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--muted);
+      transition: color 0.16s ease;
+    }
+
+    .card-title a:hover .ext-icon {
+      color: var(--accent);
+    }
+
     .badge {
       font-family: var(--mono);
       font-size: 0.72rem;
       padding: 3px 8px;
-      border-radius: 6px;
-      border: 1px solid rgba(56, 229, 154, 0.3);
+      border-radius: 3px;
+      border: 1px solid rgba(63, 185, 80, 0.35);
       background: var(--accent-dim);
       color: var(--accent);
       white-space: nowrap;
@@ -410,7 +434,7 @@
 
     .card ul {
       padding-left: 18px;
-      color: #c4d0dc;
+      color: #c9d1d9;
       font-size: 0.89rem;
       display: flex;
       flex-direction: column;
@@ -429,10 +453,10 @@
       font-family: var(--mono);
       font-size: 0.73rem;
       color: var(--muted);
-      background: #0d131a;
+      background: #0a0b0d;
       border: 1px solid var(--border);
-      padding: 3px 8px;
-      border-radius: 6px;
+      padding: 2px 8px;
+      border-radius: 2px;
     }
 
     /* SKILLS */
@@ -445,7 +469,7 @@
     .skill-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 4px;
       padding: 16px;
     }
 
@@ -460,7 +484,7 @@
 
     .skill-box p {
       font-size: 0.88rem;
-      color: #c9d6e3;
+      color: #c9d1d9;
       line-height: 1.7;
     }
 
@@ -468,14 +492,14 @@
     .post-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 4px;
       padding: 20px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       cursor: pointer;
-      transition: border-color 0.2s;
+      transition: border-color 0.16s ease;
     }
 
     .post-card:hover {
@@ -511,8 +535,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 12, 0.82);
-      backdrop-filter: blur(6px);
+      background: rgba(10, 11, 13, 0.88);
       display: none;
       align-items: center;
       justify-content: center;
@@ -529,9 +552,9 @@
       max-width: 720px;
       max-height: 85vh;
       overflow-y: auto;
-      background: var(--bg-elevated);
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 4px;
       padding: 28px;
     }
 
@@ -549,7 +572,7 @@
       background: transparent;
       border: 1px solid var(--border);
       color: var(--muted);
-      border-radius: 8px;
+      border-radius: 3px;
       padding: 6px 12px;
       font-family: var(--mono);
       cursor: pointer;
@@ -567,7 +590,7 @@
     }
 
     .modal-content p, .modal-content li {
-      color: #c9d6e3;
+      color: #c9d1d9;
       font-size: 0.94rem;
       margin-bottom: 10px;
     }
@@ -577,9 +600,9 @@
     }
 
     .modal-content pre {
-      background: #080c11;
+      background: #0a0b0d;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 3px;
       padding: 14px;
       overflow-x: auto;
       font-family: var(--mono);
@@ -629,6 +652,7 @@
   </style>
 </head>
 <body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
   <header>
     <div class="container nav">
       <a href="#top" class="brand">ardkc<span>@github.io</span>:~$</a>
@@ -691,7 +715,7 @@
     <section id="projeler">
       <div class="section-head">
         <h2 data-i18n="proj_title">Projeler</h2>
-        <span data-i18n="proj_sub">seçilmiş çalışmalar</span>
+        <span data-i18n="proj_sub">seçilmiş çalışmalar · 3 proje</span>
       </div>
       <div class="grid-2">
         <article class="card">
@@ -718,22 +742,49 @@
 
         <article class="card">
           <div class="card-top">
-            <div class="card-title">Recon-Dash v2.0</div>
+            <div class="card-title">
+              <a href="https://github.com/ardkc/inviscan" target="_blank" rel="noopener noreferrer">inviscan <span class="ext-icon" aria-hidden="true">↗</span></a>
+            </div>
+            <span class="badge">AppSec · CLI</span>
+          </div>
+          <p data-i18n="inviscan_desc">
+            Metin ve Markdown dosyalarındaki gizli Unicode karakterlerini (zero-width, Bidi override, BOM) ve prompt injection kalıplarını tespit eden, JSON çıktılı ve birim testli CLI güvenlik tarayıcısı.
+          </p>
+          <ul>
+            <li data-i18n="inviscan_li1">Gizli Unicode karakter tespiti (zero-width, Bidi override, BOM).</li>
+            <li data-i18n="inviscan_li2">Metin ve Markdown dosyalarında prompt injection kalıp analizi.</li>
+            <li data-i18n="inviscan_li3">Yapılandırılmış JSON çıktısı ve birim test desteği.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">CLI</span>
+            <span class="tag">AppSec</span>
+            <span class="tag">Unicode</span>
+            <span class="tag">Prompt Injection</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="card-title">
+              <a href="https://github.com/ardkc/recon-tool" target="_blank" rel="noopener noreferrer">recon-tool <span class="ext-icon" aria-hidden="true">↗</span></a>
+            </div>
             <span class="badge">AppSec · Web</span>
           </div>
           <p data-i18n="recon_desc">
-            Belirlenen hedefler üzerinde çok iş parçacıklı (multi-threaded) çalışan, zafiyet keşfi ve bilgi ifşası (Information Disclosure) analizi yapan tarama motoru ve canlı izleme paneli.
+            Yerel Flask canlı izleme paneliyle (127.0.0.1) çalışan çok iş parçacıklı hassas yol ve dizin tarayıcısı; yapılandırılmış JSON raporlama, argparse CLI ve önem derecesi filtreleme desteği.
           </p>
           <ul>
-            <li data-i18n="recon_li1">Çok iş parçacıklı yapı ile hızlı hedef tarama.</li>
-            <li data-i18n="recon_li2">Tarama sonuçlarını anlık takip etmek için Flask tabanlı web dashboard.</li>
-            <li data-i18n="recon_li3">HTTP durum kodu ve içerik boyutu karşılaştırmasıyla sahte pozitif (false-positive) azaltma.</li>
+            <li data-i18n="recon_li1">Çok iş parçacıklı (multi-threaded) hassas yol ve dizin tarama motoru.</li>
+            <li data-i18n-html="recon_li2">Yerel Flask canlı izleme paneli (<code>127.0.0.1</code>).</li>
+            <li data-i18n-html="recon_li3"><code>argparse</code> CLI, yapılandırılmış JSON raporlama ve önem derecesi filtreleme.</li>
           </ul>
           <div class="tags">
             <span class="tag">Python</span>
             <span class="tag">Flask</span>
-            <span class="tag">Multi-threading</span>
-            <span class="tag">HTTP</span>
+            <span class="tag">CLI</span>
+            <span class="tag">Recon</span>
+            <span class="tag">JSON</span>
           </div>
         </article>
       </div>
@@ -830,17 +881,21 @@
         tab_masked: "2. Maskelenmiş (AI'a Giden)",
         tab_unmasked: "3. Geri Çözülmüş",
         proj_title: "Projeler",
-        proj_sub: "seçilmiş çalışmalar",
+        proj_sub: "seçilmiş çalışmalar · 3 proje",
         shield_badge: "v0.2.0 · 14/14 Test",
         shield_desc: "AI araçlarına log, config veya hata çıktısı gönderirken IP, API key, JWT ve Authorization/Cookie değerlerini yerel ve geri çevrilebilir şekilde maskeleyen CLI aracı.",
         shield_li1: "Tamamen Python standart kütüphanesi (sıfır dış bağımlılık).",
         shield_li2: "Atomik dosya yazma (<code>os.replace</code>, <code>0o600</code>) ve <code>ipaddress</code> doğrulaması.",
         shield_li3: "<code>&lt;IP_1&gt;</code> / <code>&lt;IP_10&gt;</code> çakışmasını önleyen tek geçişli <code>unmask</code> motoru.",
         shield_li4: "Çapraz platform pano desteği (<code>--clip</code>) ve <code>pyproject.toml</code> kurulumu.",
-        recon_desc: "Belirlenen hedefler üzerinde çok iş parçacıklı (multi-threaded) çalışan, zafiyet keşfi ve bilgi ifşası (Information Disclosure) analizi yapan tarama motoru ve canlı izleme paneli.",
-        recon_li1: "Çok iş parçacıklı yapı ile hızlı hedef tarama.",
-        recon_li2: "Tarama sonuçlarını anlık takip etmek için Flask tabanlı web dashboard.",
-        recon_li3: "HTTP durum kodu ve içerik boyutu karşılaştırmasıyla sahte pozitif (false-positive) azaltma.",
+        inviscan_desc: "Metin ve Markdown dosyalarındaki gizli Unicode karakterlerini (zero-width, Bidi override, BOM) ve prompt injection kalıplarını tespit eden, JSON çıktılı ve birim testli CLI güvenlik tarayıcısı.",
+        inviscan_li1: "Gizli Unicode karakter tespiti (zero-width, Bidi override, BOM).",
+        inviscan_li2: "Metin ve Markdown dosyalarında prompt injection kalıp analizi.",
+        inviscan_li3: "Yapılandırılmış JSON çıktısı ve birim test desteği.",
+        recon_desc: "Yerel Flask canlı izleme paneliyle (127.0.0.1) çalışan çok iş parçacıklı hassas yol ve dizin tarayıcısı; yapılandırılmış JSON raporlama, argparse CLI ve önem derecesi filtreleme desteği.",
+        recon_li1: "Çok iş parçacıklı (multi-threaded) hassas yol ve dizin tarama motoru.",
+        recon_li2: "Yerel Flask canlı izleme paneli (<code>127.0.0.1</code>).",
+        recon_li3: "<code>argparse</code> CLI, yapılandırılmış JSON raporlama ve önem derecesi filtreleme.",
         skills_title: "Teknik Yetenekler",
         skills_sub: "aktif kullandığım yığın",
         sk_lang: "Diller",
@@ -905,17 +960,21 @@ Test komutu: curl -I http://185.42.19.88:8080<span class="hl-note"># shield unma
         tab_masked: "2. Masked (Sent to AI)",
         tab_unmasked: "3. Unmasked",
         proj_title: "Projects",
-        proj_sub: "selected work",
+        proj_sub: "selected work · 3 projects",
         shield_badge: "v0.2.0 · 14/14 Tests",
         shield_desc: "A zero-dependency CLI tool that locally and reversibly masks IPs, API keys, JWTs, and Authorization/Cookie values before pasting logs or configs into AI tools.",
         shield_li1: "Pure Python standard library (zero external dependencies).",
         shield_li2: "Atomic file writes (<code>os.replace</code>, <code>0o600</code>) and <code>ipaddress</code> validation.",
         shield_li3: "Single-pass <code>unmask</code> engine preventing <code>&lt;IP_1&gt;</code> / <code>&lt;IP_10&gt;</code> collisions.",
         shield_li4: "Cross-platform clipboard mode (<code>--clip</code>) and <code>pyproject.toml</code> packaging.",
-        recon_desc: "A multi-threaded vulnerability scanner and live monitoring dashboard built to analyze targets for reconnaissance and Information Disclosure.",
-        recon_li1: "Fast target scanning with a multi-threaded architecture.",
-        recon_li2: "Flask-based web dashboard for real-time scan monitoring.",
-        recon_li3: "HTTP status code and content-length checks to reduce false positives.",
+        inviscan_desc: "CLI security scanner that detects hidden Unicode characters (zero-width, Bidi overrides, BOM) and prompt injection patterns in text/Markdown files, with JSON output and unit tests.",
+        inviscan_li1: "Detects hidden Unicode characters (zero-width, Bidi overrides, BOM).",
+        inviscan_li2: "Scans text and Markdown files for prompt injection patterns.",
+        inviscan_li3: "Structured JSON output backed by unit tests.",
+        recon_desc: "Multi-threaded sensitive path and directory scanner paired with a local Flask live monitoring dashboard (127.0.0.1), structured JSON reporting, argparse CLI, and severity filtering.",
+        recon_li1: "Multi-threaded sensitive path and directory scanning engine.",
+        recon_li2: "Local Flask live monitoring dashboard (<code>127.0.0.1</code>).",
+        recon_li3: "<code>argparse</code> CLI, structured JSON reporting, and severity filtering.",
         skills_title: "Technical Skills",
         skills_sub: "current stack",
         sk_lang: "Languages",
@@ -1057,6 +1116,125 @@ Test command: curl -I http://185.42.19.88:8080<span class="hl-note"># Automatica
 
     // Init
     applyLanguage(currentLang);
+
+    // Subtle terminal code stream background (Vanilla JS + Canvas)
+    (function initBgStream() {
+      const canvas = document.getElementById("bg-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const tokens = [
+        "0", "1", "0x7f", "0x2a", "ff", "a1", "GET", "HTTP", "200",
+        "U+200B", "BOM", "[OK]", "sudo", "{}", "//", "::", "=>", "EOF",
+        "TLS", "CLI", "JSON", "0600", "127.0.0.1"
+      ];
+      const fontSize = 12;
+      const colSpacing = 76;
+      let width = 0;
+      let height = 0;
+      let streams = [];
+      let rafId = null;
+
+      function createStream(x, randomY) {
+        const len = 4 + Math.floor(Math.random() * 5);
+        const items = [];
+        for (let i = 0; i < len; i++) {
+          items.push(tokens[Math.floor(Math.random() * tokens.length)]);
+        }
+        return {
+          x,
+          y: randomY ? Math.random() * (height + 200) - 100 : -len * 22 - Math.random() * 240,
+          speed: 0.22 + Math.random() * 0.28,
+          alpha: 0.06 + Math.random() * 0.06,
+          items,
+          isAccent: Math.random() < 0.28
+        };
+      }
+
+      function setup() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.font = fontSize + 'px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace';
+        ctx.textBaseline = "top";
+
+        const cols = Math.max(4, Math.floor(width / colSpacing));
+        streams = [];
+        for (let i = 0; i < cols; i++) {
+          if (Math.random() < 0.72) {
+            streams.push(createStream(i * colSpacing + 14, true));
+          }
+        }
+      }
+
+      function drawFrame(advance) {
+        ctx.clearRect(0, 0, width, height);
+        for (let s = 0; s < streams.length; s++) {
+          const st = streams[s];
+          const colorBase = st.isAccent ? "63, 185, 80" : "139, 148, 158";
+          for (let i = 0; i < st.items.length; i++) {
+            const py = st.y + i * 20;
+            if (py > -24 && py < height + 24) {
+              const fade = i === st.items.length - 1 ? 1 : 0.62;
+              ctx.fillStyle = "rgba(" + colorBase + ", " + (st.alpha * fade).toFixed(3) + ")";
+              ctx.fillText(st.items[i], st.x, py);
+            }
+          }
+          if (advance) {
+            st.y += st.speed;
+            if (st.y - 20 > height + 40) {
+              streams[s] = createStream(st.x, false);
+            }
+          }
+        }
+      }
+
+      function tick() {
+        drawFrame(true);
+        rafId = window.requestAnimationFrame(tick);
+      }
+
+      function stop() {
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      function syncMotion() {
+        stop();
+        if (motionQuery.matches) {
+          ctx.clearRect(0, 0, width, height);
+        } else {
+          rafId = window.requestAnimationFrame(tick);
+        }
+      }
+
+      let resizeTimer = null;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          setup();
+          if (motionQuery.matches) {
+            ctx.clearRect(0, 0, width, height);
+          }
+        }, 120);
+      });
+
+      if (motionQuery.addEventListener) {
+        motionQuery.addEventListener("change", syncMotion);
+      }
+
+      setup();
+      syncMotion();
+    })();
   </script>
 </body>
 </html>
