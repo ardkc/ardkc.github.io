@@ -489,6 +489,12 @@
     }
 
     /* BLOG LIST */
+    .post-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
     .post-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -822,15 +828,39 @@
         <h2 data-i18n="posts_title">Notlar &amp; Yazılar</h2>
         <span data-i18n="posts_sub">öğrendiklerimi yazıya döküyorum</span>
       </div>
-      <div class="post-card" id="openPostBtn" role="button" tabindex="0">
-        <div>
-          <div class="post-meta" data-i18n="post_meta">29 Aralık 2026 · 3 dk okuma · Python / AppSec</div>
-          <div class="post-title" data-i18n-html="post_title">AI'a Log Atarken Veri Sızdırmamak: Sıfır Bağımlılıklı <code>shield</code> CLI Aracını Nasıl Yazdım?</div>
-          <div class="post-excerpt" data-i18n="post_excerpt">
-            Hash yerine geri çevrilebilir maskeleme, &lt;IP_1&gt; vs &lt;IP_10&gt; çakışması, atomik dosya yazma ve --clip pano modu üzerine kısa teknik notlar.
+      <div class="post-list">
+        <div class="post-card" data-post="shield" role="button" tabindex="0">
+          <div>
+            <div class="post-meta" data-i18n="post_meta">29 Aralık 2026 · 3 dk okuma · Python / AppSec</div>
+            <div class="post-title" data-i18n-html="post_title">AI'a Log Atarken Veri Sızdırmamak: Sıfır Bağımlılıklı <code>shield</code> CLI Aracını Nasıl Yazdım?</div>
+            <div class="post-excerpt" data-i18n="post_excerpt">
+              Hash yerine geri çevrilebilir maskeleme, &lt;IP_1&gt; vs &lt;IP_10&gt; çakışması, atomik dosya yazma ve --clip pano modu üzerine kısa teknik notlar.
+            </div>
           </div>
+          <div class="post-arrow">→</div>
         </div>
-        <div class="post-arrow">→</div>
+
+        <div class="post-card" data-post="inviscan" role="button" tabindex="0">
+          <div>
+            <div class="post-meta" data-i18n="inviscan_post_meta">31 Aralık 2026 · 2-3 dk okuma · Python / AppSec</div>
+            <div class="post-title" data-i18n-html="inviscan_post_title"><code>inviscan</code> — Görünmez Unicode ve Prompt Injection Taraması</div>
+            <div class="post-excerpt" data-i18n="inviscan_post_excerpt">
+              Metin ve Markdown dosyalarındaki gizli Unicode karakterleri, iki katmanlı tarama, rules.py ayrımı ve kural tabanlı yaklaşımın sınırları.
+            </div>
+          </div>
+          <div class="post-arrow">→</div>
+        </div>
+
+        <div class="post-card" data-post="recon-tool" role="button" tabindex="0">
+          <div>
+            <div class="post-meta" data-i18n="recon_post_meta">31 Aralık 2026 · 3-4 dk okuma · Python / Flask / Recon</div>
+            <div class="post-title" data-i18n-html="recon_post_title"><code>recon-tool</code> — Eski Bir VM Prototipini Temizleyip Ayağa Kaldırmak</div>
+            <div class="post-excerpt" data-i18n="recon_post_excerpt">
+              Eski bir hunter.py prototipinden venv temizliği, pathlib, threading.Lock, JSON çıktı, argparse CLI ve 127.0.0.1 Flask paneline geçiş notları.
+            </div>
+          </div>
+          <div class="post-arrow">→</div>
+        </div>
       </div>
     </section>
   </main>
@@ -851,8 +881,8 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-head">
         <div>
-          <div class="post-meta" data-i18n="modal_meta">29 Aralık 2026 · Python / AppSec</div>
-          <h2 id="modalTitle" style="font-size: 1.25rem; margin-top: 4px;" data-i18n-html="modal_title">
+          <div class="post-meta" id="modalMeta">29 Aralık 2026 · Python / AppSec</div>
+          <h2 id="modalTitle" style="font-size: 1.25rem; margin-top: 4px;">
             AI'a Log Atarken Veri Sızdırmamak: <code>shield</code> CLI Aracını Nasıl Yazdım?
           </h2>
         </div>
@@ -909,26 +939,63 @@
         post_meta: "29 Aralık 2026 · 3 dk okuma · Python / AppSec",
         post_title: "AI'a Log Atarken Veri Sızdırmamak: Sıfır Bağımlılıklı <code>shield</code> CLI Aracını Nasıl Yazdım?",
         post_excerpt: "Hash yerine geri çevrilebilir maskeleme, <IP_1> vs <IP_10> çakışması, atomik dosya yazma ve --clip pano modu üzerine kısa teknik notlar.",
+        inviscan_post_meta: "31 Aralık 2026 · 2-3 dk okuma · Python / AppSec",
+        inviscan_post_title: "<code>inviscan</code> — Görünmez Unicode ve Prompt Injection Taraması",
+        inviscan_post_excerpt: "Metin ve Markdown dosyalarındaki gizli Unicode karakterleri, iki katmanlı tarama, rules.py ayrımı ve kural tabanlı yaklaşımın sınırları.",
+        recon_post_meta: "31 Aralık 2026 · 3-4 dk okuma · Python / Flask / Recon",
+        recon_post_title: "<code>recon-tool</code> — Eski Bir VM Prototipini Temizleyip Ayağa Kaldırmak",
+        recon_post_excerpt: "Eski bir hunter.py prototipinden venv temizliği, pathlib, threading.Lock, JSON çıktı, argparse CLI ve 127.0.0.1 Flask paneline geçiş notları.",
         footer_copy: "© 2026 Arda Kerem Çelik · Ondokuz Mayıs Üniversitesi (2025–2027)",
         footer_email: "E-posta",
-        modal_meta: "29 Aralık 2026 · Python / AppSec",
-        modal_title: "AI'a Log Atarken Veri Sızdırmamak: <code>shield</code> CLI Aracını Nasıl Yazdım?",
         modal_close: "ESC / Kapat",
-        modal_body: `
-          <p>Hata çıktısını AI'a atarken içinde IP, token ya da mail kalıp kalmadığına bakmak hep uğraştırıyordu. Ben de kopyaladığımda bunları yerelde maskeleyip geri çözen ve <strong>hiçbir harici kütüphane gerektirmeyen</strong> küçük bir Python CLI yazdım: <strong>shield</strong>.</p>
-          <h3>Neden Hash Değil de Geri Çevrilebilir Maskeleme?</h3>
-          <p>Hash tek yönlüdür; AI size etiketli bir çözüm döndüğünde gerçek IP'yi tekrar yerine koyamazsınız. Bu yüzden <code>shield</code> yer tutucu eşleştirme (<code>&lt;IP_1&gt;</code>, <code>&lt;TOKEN_1&gt;</code>, <code>&lt;EMAIL_1&gt;</code>) kullanır ve eşleşmeyi yalnızca yerelde kalan <code>.shield_map.json</code> dosyasında tutar.</p>
-          <h3>Öne Çıkan 3 Teknik Detay</h3>
-          <ul>
-            <li><strong>&lt;IP_1&gt; vs &lt;IP_10&gt; çakışması:</strong> Basit <code>replace()</code> yerine tüm yer tutucuları uzundan kısaya sıralayıp <code>re.escape</code> ile tek geçişli regex kullanarak bozulmayı ve çift dönüşümü önledim.</li>
-            <li><strong>Öncelik sırası ve güvenli kayıt:</strong> Header/JWT/Token kuralları IP ve e-postadan önce çalışır; <code>ipaddress</code> doğrulaması sahte IP'leri ve <code>127.0.0.1</code>'i atlar. Eşleşme dosyası <code>os.replace</code> ve <code>0o600</code> izinleriyle atomik yazılır.</li>
-            <li><strong>Sürtünmeyi azaltan <code>--clip</code> modu:</strong> Dosya oluşturmadan doğrudan panoyu maskeleyip geri çözmek için Windows, macOS ve Linux uyumlu sıfır bağımlılıklı pano desteği ekledim.</li>
-          </ul>
-          <pre>shield mask --clip    # Panoyu maskeleyip tekrar panoya yazar
+        posts: {
+          shield: {
+            meta: "29 Aralık 2026 · Python / AppSec",
+            title: "AI'a Log Atarken Veri Sızdırmamak: <code>shield</code> CLI Aracını Nasıl Yazdım?",
+            body: `
+              <p>Hata çıktısını AI'a atarken içinde IP, token ya da mail kalıp kalmadığına bakmak hep uğraştırıyordu. Ben de kopyaladığımda bunları yerelde maskeleyip geri çözen ve <strong>hiçbir harici kütüphane gerektirmeyen</strong> küçük bir Python CLI yazdım: <strong>shield</strong>.</p>
+              <h3>Neden Hash Değil de Geri Çevrilebilir Maskeleme?</h3>
+              <p>Hash tek yönlüdür; AI size etiketli bir çözüm döndüğünde gerçek IP'yi tekrar yerine koyamazsınız. Bu yüzden <code>shield</code> yer tutucu eşleştirme (<code>&lt;IP_1&gt;</code>, <code>&lt;TOKEN_1&gt;</code>, <code>&lt;EMAIL_1&gt;</code>) kullanır ve eşleşmeyi yalnızca yerelde kalan <code>.shield_map.json</code> dosyasında tutar.</p>
+              <h3>Öne Çıkan 3 Teknik Detay</h3>
+              <ul>
+                <li><strong>&lt;IP_1&gt; vs &lt;IP_10&gt; çakışması:</strong> Basit <code>replace()</code> yerine tüm yer tutucuları uzundan kısaya sıralayıp <code>re.escape</code> ile tek geçişli regex kullanarak bozulmayı ve çift dönüşümü önledim.</li>
+                <li><strong>Öncelik sırası ve güvenli kayıt:</strong> Header/JWT/Token kuralları IP ve e-postadan önce çalışır; <code>ipaddress</code> doğrulaması sahte IP'leri ve <code>127.0.0.1</code>'i atlar. Eşleşme dosyası <code>os.replace</code> ve <code>0o600</code> izinleriyle atomik yazılır.</li>
+                <li><strong>Sürtünmeyi azaltan <code>--clip</code> modu:</strong> Dosya oluşturmadan doğrudan panoyu maskeleyip geri çözmek için Windows, macOS ve Linux uyumlu sıfır bağımlılıklı pano desteği ekledim.</li>
+              </ul>
+              <pre>shield mask --clip    # Panoyu maskeleyip tekrar panoya yazar
 shield unmask --clip  # AI cevabını panodan okuyup geri çözer
 shield clear          # Eşleşme dosyasını temizler</pre>
-          <p>Proje 14 birim testi (<code>unittest</code>) ve <code>pyproject.toml</code> kurulumuyla GitHub'da geliştirilmeye hazır durumda.</p>
-        `,
+              <p>Proje 14 birim testi (<code>unittest</code>) ve <code>pyproject.toml</code> kurulumuyla GitHub'da geliştirilmeye hazır durumda.</p>
+            `
+          },
+          inviscan: {
+            meta: "31 Aralık 2026 · 2-3 dk okuma · Python / AppSec",
+            title: "<code>inviscan</code> — Görünmez Unicode ve Prompt Injection Taraması",
+            body: `
+              <p>Bir metin veya Markdown dosyası gözle tamamen temiz görünürken içine gizlenmiş karakterler (zero-width space, Bidi override, BOM) ya da prompt injection kalıpları saklanabiliyor. Özellikle LLM'lerle çalışırken veya dışarıdan gelen dokümanları incelerken bunları çıplak gözle fark etmek neredeyse imkansız. Şahsen ben de terminalden hızlıca ön kontrol yapabileceğim küçük ve net bir CLI aracı yazmak istedim.</p>
+              <p><code>inviscan</code> temelde iki katmanda tarama yapıyor: önce şüpheli/görünmez Unicode karakterlerini, ardından bilinen prompt injection desenlerini kontrol ediyor. Çıktıyı hem ekranda rahat okunacak şekilde hem de başka araçlara aktarılabilecek JSON formatında üretiyor. Bozulmaları erken yakalamak için temel <code>unittest</code> senaryoları da ekledim.</p>
+              <p>Projeyi yazarken en işime yarayan karar, kural tanımlarını (<code>rules.py</code>) ana tarama mantığından ayırmak oldu; yeni bir desen eklemek gerektiğinde tüm koda dokunmak zorunda kalmıyorum.</p>
+              <h3>Sınırları</h3>
+              <p>Bu araç kural ve regex tabanlı çalıştığı için her şeyi yakalayamaz. Dolaylı ya da yeni ifade edilmiş prompt injection denemelerini kaçırabilir. Amacım "kesin koruma" sağlamak değil, ilk aşamada hızlı ve temiz bir görünürlük vermek.</p>
+            `
+          },
+          "recon-tool": {
+            meta: "31 Aralık 2026 · 3-4 dk okuma · Python / Flask / Recon",
+            title: "<code>recon-tool</code> — Eski Bir VM Prototipini Temizleyip Ayağa Kaldırmak",
+            body: `
+              <p>Bu proje aslında yaklaşık bir yıl önce Ubuntu sanal makinede yazdığım eski bir prototipti (<code>hunter.py</code> ve basit bir Flask paneli). Portföye taşımak için tekrar açtığımda bir sürü klasik acemilik fark ettim: Git'e yanlışlıkla eklenmiş Linux <code>venv/</code> klasörü, koda gömülü sabit dosya yolları, <code>0.0.0.0</code> üzerinde <code>debug=True</code> ile açık kalmış bir web paneli, thread çakışması riski olan düz metin çıktı ve içinde gerçek domainlerin unutulduğu bir <code>targets.txt</code>.</p>
+              <p>Kodu sıfırdan yeniden yazmak yerine mevcut iskeleti mühendislik ve güvenlik açısından toparladım:</p>
+              <ul>
+                <li>Repo geçmişini temizleyip <code>venv/</code> ve gerçek hedefleri çıkardım; yerine yalnızca güvenli lab hedeflerinin olduğu <code>targets.example.txt</code> bıraktım.</li>
+                <li>Sabit Linux yollarını <code>pathlib.Path</code> ile çapraz platform hale getirdim ve tüm dosya okumalarına <code>encoding="utf-8"</code> ekledim.</li>
+                <li>Çoklu thread yazma çakışmasını önlemek için <code>threading.Lock</code> ekleyip çıktıyı düz metinden yapılandırılmış JSON'a (<code>results.json</code>) geçirdim.</li>
+                <li>CLI tarafına <code>argparse</code> ekledim (<code>--targets</code>, <code>--threads</code>, <code>--timeout</code>, <code>--output</code>, <code>--verify-ssl</code>). Web panelini <code>127.0.0.1</code> ve <code>debug=False</code> ile sınırlandırıp <code>/api/findings</code> endpoint'i üzerinden 5 saniyede bir canlı veri çekecek şekilde güncelledim.</li>
+              </ul>
+              <h3>Gerçekçi bakış ve eksikler</h3>
+              <p>Profesyonel bir testte <code>nuclei</code> veya <code>ffuf</code> varken kimsenin ana aracı olmaz. Ama kendi ayağa kaldırdığım bir projede unutulmuş <code>.env</code>, <code>.git/config</code> veya yedek dosyalarını hızlıca kontrol etmek ve concurrency, JSON API ile temel güvenlik pratiği yapmak için gayet işime yaradı. Henüz rate limiting (<code>--delay</code>), gerçek baseline tabanlı soft-404 tespiti ve içerik imzası doğrulaması yok; ileride geliştirmeye vaktim olursa ilk bunlara odaklanacağım.</p>
+            `
+          }
+        },
         demo: {
           before: `[ERROR] <span class="hl-secret">185.42.19.88</span> sunucusuna bağlanılamadı (local debug: 127.0.0.1)
 Authorization: Bearer <span class="hl-secret">sk-proj-98a7sd98f7asd98f7asd98f7</span>
@@ -988,26 +1055,63 @@ Test komutu: curl -I http://185.42.19.88:8080<span class="hl-note"># shield unma
         post_meta: "Dec 29, 2026 · 3 min read · Python / AppSec",
         post_title: "Stopping Data Leaks to AI: How I Built the Zero-Dependency <code>shield</code> CLI",
         post_excerpt: "Short technical notes on reversible masking vs hashing, <IP_1> vs <IP_10> collisions, atomic file writes, and the --clip clipboard workflow.",
+        inviscan_post_meta: "Dec 31, 2026 · 2-3 min read · Python / AppSec",
+        inviscan_post_title: "<code>inviscan</code> — Invisible Unicode and Prompt Injection Scanning",
+        inviscan_post_excerpt: "Notes on hidden Unicode characters in text/Markdown files, two-layer scanning, separating rules.py, and the limits of regex-based detection.",
+        recon_post_meta: "Dec 31, 2026 · 3-4 min read · Python / Flask / Recon",
+        recon_post_title: "<code>recon-tool</code> — Cleaning Up and Reviving an Old VM Prototype",
+        recon_post_excerpt: "Turning an old hunter.py script into a cleaner repo with venv cleanup, pathlib, threading.Lock, JSON output, argparse CLI, and a 127.0.0.1 Flask dashboard.",
         footer_copy: "© 2026 Arda Kerem Çelik · Ondokuz Mayıs University (2025–2027)",
         footer_email: "Email",
-        modal_meta: "Dec 29, 2026 · Python / AppSec",
-        modal_title: "Stopping Data Leaks to AI: How I Built the <code>shield</code> CLI",
         modal_close: "ESC / Close",
-        modal_body: `
-          <p>Whenever I pasted an error log into an AI tool, checking for leftover IPs, tokens, or emails got annoying fast. So I wrote a small, <strong>zero-dependency Python CLI</strong> that masks sensitive data locally and reverses it on the way back: <strong>shield</strong>.</p>
-          <h3>Why Reversible Masking Instead of Hashing?</h3>
-          <p>Hashing is one-way; once an AI responds with a fix, you can't easily swap the real IP back in. <code>shield</code> uses placeholders (<code>&lt;IP_1&gt;</code>, <code>&lt;TOKEN_1&gt;</code>, <code>&lt;EMAIL_1&gt;</code>) and keeps the mapping strictly inside a local <code>.shield_map.json</code> file.</p>
-          <h3>3 Key Technical Details</h3>
-          <ul>
-            <li><strong>&lt;IP_1&gt; vs &lt;IP_10&gt; collision:</strong> Instead of naive <code>replace()</code>, placeholders are sorted longest-first and replaced with a single-pass <code>re.escape</code> regex to prevent corruption and double replacement.</li>
-            <li><strong>Rule priority &amp; safe writes:</strong> Header/JWT/Token rules run before IPs and emails; <code>ipaddress</code> validation filters invalid matches and skips <code>127.0.0.1</code>. Map files are written atomically using <code>os.replace</code> with <code>0o600</code> permissions.</li>
-            <li><strong>Low-friction <code>--clip</code> mode:</strong> Added zero-dependency clipboard support across Windows, macOS, and Linux so you never have to create temporary files.</li>
-          </ul>
-          <pre>shield mask --clip    # Masks clipboard content in place
+        posts: {
+          shield: {
+            meta: "Dec 29, 2026 · Python / AppSec",
+            title: "Stopping Data Leaks to AI: How I Built the <code>shield</code> CLI",
+            body: `
+              <p>Whenever I pasted an error log into an AI tool, checking for leftover IPs, tokens, or emails got annoying fast. So I wrote a small, <strong>zero-dependency Python CLI</strong> that masks sensitive data locally and reverses it on the way back: <strong>shield</strong>.</p>
+              <h3>Why Reversible Masking Instead of Hashing?</h3>
+              <p>Hashing is one-way; once an AI responds with a fix, you can't easily swap the real IP back in. <code>shield</code> uses placeholders (<code>&lt;IP_1&gt;</code>, <code>&lt;TOKEN_1&gt;</code>, <code>&lt;EMAIL_1&gt;</code>) and keeps the mapping strictly inside a local <code>.shield_map.json</code> file.</p>
+              <h3>3 Key Technical Details</h3>
+              <ul>
+                <li><strong>&lt;IP_1&gt; vs &lt;IP_10&gt; collision:</strong> Instead of naive <code>replace()</code>, placeholders are sorted longest-first and replaced with a single-pass <code>re.escape</code> regex to prevent corruption and double replacement.</li>
+                <li><strong>Rule priority &amp; safe writes:</strong> Header/JWT/Token rules run before IPs and emails; <code>ipaddress</code> validation filters invalid matches and skips <code>127.0.0.1</code>. Map files are written atomically using <code>os.replace</code> with <code>0o600</code> permissions.</li>
+                <li><strong>Low-friction <code>--clip</code> mode:</strong> Added zero-dependency clipboard support across Windows, macOS, and Linux so you never have to create temporary files.</li>
+              </ul>
+              <pre>shield mask --clip    # Masks clipboard content in place
 shield unmask --clip  # Restores real values from AI reply
 shield clear          # Removes the local mapping file</pre>
-          <p>Backed by 14 unit tests (<code>unittest</code>) and installable locally via <code>pyproject.toml</code>.</p>
-        `,
+              <p>Backed by 14 unit tests (<code>unittest</code>) and installable locally via <code>pyproject.toml</code>.</p>
+            `
+          },
+          inviscan: {
+            meta: "Dec 31, 2026 · 2-3 min read · Python / AppSec",
+            title: "<code>inviscan</code> — Invisible Unicode and Prompt Injection Scanning",
+            body: `
+              <p>A text or Markdown file can look completely clean on screen while hiding invisible characters (zero-width spaces, Bidi overrides, BOM) or prompt injection patterns. Especially when working with LLMs or reviewing external docs, catching those by eye is nearly impossible. I wanted a small, straightforward CLI tool to run a quick pre-check right from the terminal.</p>
+              <p><code>inviscan</code> scans in two basic layers: first it checks for suspicious/invisible Unicode characters, then it looks for known prompt injection patterns. It outputs results in a format that's easy to read in the terminal as well as JSON for passing into other tools. I also added basic <code>unittest</code> cases to catch regressions early.</p>
+              <p>The most useful decision while building it was separating the rule definitions (<code>rules.py</code>) from the core scanning logic, so adding a new pattern doesn't mean touching the whole codebase.</p>
+              <h3>Limitations</h3>
+              <p>Because it's rule- and regex-based, it won't catch everything. It can miss indirect or newly phrased prompt injection attempts. The goal isn't "guaranteed protection"—just quick, clean visibility as a first pass.</p>
+            `
+          },
+          "recon-tool": {
+            meta: "Dec 31, 2026 · 3-4 min read · Python / Flask / Recon",
+            title: "<code>recon-tool</code> — Cleaning Up and Reviving an Old VM Prototype",
+            body: `
+              <p>This project actually started about a year ago as a rough prototype inside an Ubuntu VM (<code>hunter.py</code> plus a simple Flask dashboard). When I reopened it to put it on my portfolio, I spotted a bunch of classic beginner mistakes: a Linux <code>venv/</code> folder accidentally committed to Git, hardcoded file paths, a web dashboard left on <code>0.0.0.0</code> with <code>debug=True</code>, plain-text output prone to thread collisions, and a <code>targets.txt</code> with real domains still sitting in it.</p>
+              <p>Instead of rewriting everything from scratch, I cleaned up the existing skeleton from an engineering and security standpoint:</p>
+              <ul>
+                <li>Cleaned the repo history, removed <code>venv/</code> and the real targets, and replaced them with <code>targets.example.txt</code> containing only safe lab targets.</li>
+                <li>Made hardcoded Linux paths cross-platform with <code>pathlib.Path</code> and added <code>encoding="utf-8"</code> to all file reads.</li>
+                <li>Added <code>threading.Lock</code> to prevent multi-threaded write collisions and switched output from plain text to structured JSON (<code>results.json</code>).</li>
+                <li>Added <code>argparse</code> to the CLI (<code>--targets</code>, <code>--threads</code>, <code>--timeout</code>, <code>--output</code>, <code>--verify-ssl</code>). Restricted the web dashboard to <code>127.0.0.1</code> with <code>debug=False</code> and updated it to poll live data from <code>/api/findings</code> every 5 seconds.</li>
+              </ul>
+              <h3>Realistic Take &amp; What's Missing</h3>
+              <p>In a professional assessment, nobody's going to pick this over <code>nuclei</code> or <code>ffuf</code>. Still, it's been handy for quickly checking my own projects for forgotten <code>.env</code>, <code>.git/config</code>, or backup files, and for practicing concurrency, JSON APIs, and basic security hygiene. It doesn't have rate limiting (<code>--delay</code>), proper baseline-based soft-404 detection, or content signature verification yet—if I find time to improve it later, those will be first on the list.</p>
+            `
+          }
+        },
         demo: {
           before: `[ERROR] Connection failed to <span class="hl-secret">185.42.19.88</span> (local debug: 127.0.0.1)
 Authorization: Bearer <span class="hl-secret">sk-proj-98a7sd98f7asd98f7asd98f7</span>
@@ -1026,9 +1130,12 @@ Test command: curl -I http://185.42.19.88:8080<span class="hl-note"># Automatica
 
     let currentLang = localStorage.getItem("site_lang") || "tr";
     let currentTab = "before";
+    let currentPostId = "shield";
 
     const demoOutput = document.getElementById("demoOutput");
     const tabButtons = document.querySelectorAll(".tab-btn");
+    const modalMeta = document.getElementById("modalMeta");
+    const modalTitle = document.getElementById("modalTitle");
     const modalBody = document.getElementById("modalBody");
     const langToggle = document.getElementById("langToggle");
     const langTr = document.getElementById("langTr");
@@ -1039,6 +1146,15 @@ Test command: curl -I http://185.42.19.88:8080<span class="hl-note"># Automatica
       tabButtons.forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.tab === currentTab);
       });
+    }
+
+    function renderModal(postId) {
+      const posts = translations[currentLang].posts;
+      const post = posts[postId] || posts.shield;
+      currentPostId = posts[postId] ? postId : "shield";
+      modalMeta.textContent = post.meta;
+      modalTitle.innerHTML = post.title;
+      modalBody.innerHTML = post.body;
     }
 
     function applyLanguage(lang) {
@@ -1056,7 +1172,7 @@ Test command: curl -I http://185.42.19.88:8080<span class="hl-note"># Automatica
         if (t[key] !== undefined) el.innerHTML = t[key];
       });
 
-      modalBody.innerHTML = t.modal_body;
+      renderModal(currentPostId);
       langTr.classList.toggle("active-lang", lang === "tr");
       langEn.classList.toggle("active-lang", lang === "en");
       renderDemo();
@@ -1088,11 +1204,12 @@ Test command: curl -I http://185.42.19.88:8080<span class="hl-note"># Automatica
     });
 
     // Modal
-    const openPostBtn = document.getElementById("openPostBtn");
+    const postCards = document.querySelectorAll(".post-card[data-post]");
     const postModal = document.getElementById("postModal");
     const closeModalBtn = document.getElementById("closeModalBtn");
 
-    function openModal() {
+    function openModal(postId) {
+      renderModal(postId);
       postModal.classList.add("open");
       postModal.setAttribute("aria-hidden", "false");
     }
@@ -1102,9 +1219,14 @@ Test command: curl -I http://185.42.19.88:8080<span class="hl-note"># Automatica
       postModal.setAttribute("aria-hidden", "true");
     }
 
-    openPostBtn.addEventListener("click", openModal);
-    openPostBtn.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") openModal();
+    postCards.forEach((card) => {
+      card.addEventListener("click", () => openModal(card.dataset.post));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openModal(card.dataset.post);
+        }
+      });
     });
     closeModalBtn.addEventListener("click", closeModal);
     postModal.addEventListener("click", (e) => {
